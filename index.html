@@ -1,21 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<!-- PWA settings -->
-<link rel="manifest" href="manifest.webmanifest">
-
-<meta name="theme-color" content="#58cc02">
-
-<link rel="icon"
-      type="image/png"
-      href="icons/chess-icon-192.png"><head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Chess Kids</title>
+    <!-- PWA settings -->
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#58cc02">
+    <link rel="icon" type="image/png" href="icons/chess-icon-512.png">
 
+    <title>Chess Kids</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 
 <body>
 <section id="welcome-screen" hidden>
@@ -36,7 +35,16 @@
     <button id="welcome-start-button" type="button">
         התחל
     </button>
-
+    
+    <a id="welcome-licenses-link"
+       href="licenses/index.html"
+       style="display: block;
+              margin-top: 18px;
+              font-size: 14px;
+              color: #287344;
+              text-align: center;">
+        רישיונות וקוד פתוח
+    </a>
 </section>
     <header>
         <h1 id="app-title">בעיות שחמט למתחילים</h1>
@@ -82,18 +90,41 @@
 
         <div id="group-list"></div>
 
-        <button id="group-cancel" type="button">
-            ביטול
-        </button>
+       <!-- Navigation between stages -->
+<div class="group-navigation-row">
+
+    <button id="group-cancel" type="button">
+        חזרה
+    </button>
+
+    <button id="group-next-stage-button"
+            type="button"
+            onclick="window.location.href='./mate2/'"
+            hidden>
+        מעבר לשלב השני
+    </button>
+
+</div>
 
     </div>
 
 </div>
         <div id="chessboard"></div>
+<div id="puzzle-navigation" hidden>
+    <button id="prev-puzzle" type="button">הקודם</button>
+    <button id="next-puzzle" type="button">הבא</button>
+</div>
+      <div class="move-feedback">
 
-        <div id="message"
-             role="status"
-             aria-live="polite"></div>
+    <button id="hint-button" type="button" hidden>
+        רמז
+    </button>
+
+    <div id="message"
+         role="status"
+         aria-live="polite"></div>
+
+</div>
 <!-- Stage 1 completion screen -->
 <section id="exam-intro-screen" hidden>
     <h2 id="exam-intro-title">מבחן מסכם — מט במסע אחד</h2>
@@ -117,6 +148,13 @@
     </button>
 </section>
 <section id="exam-result-screen" hidden>
+    <div id="exam-result-logo" hidden>
+    <img src="icons/chess-icon-512.png"
+         alt="Chess logo"
+         width="100"
+         height="100"
+         style="border-radius: 18px;">
+</div>
     <h2 id="exam-result-title"></h2>
 
     <p id="exam-result-score"></p>
@@ -139,7 +177,13 @@
 
     <div class="completion-content">
 
-        <div class="completion-trophy">🏆</div>
+      <div class="completion-trophy">
+    <img src="icons/chess-icon-512.png"
+         alt="Chess logo"
+         width="100"
+         height="100"
+         style="border-radius: 18px;">
+</div>
 
         <h2 id="completion-title">
             כל הכבוד! אלופים בשחמט!

@@ -1,9 +1,106 @@
 // Chess Kids — Interactive Chess Puzzles
-
+let trainingMistakes = 0;
+let wrongMoveAnimating = false;
+let animationGeneration = 0;
 const boardElement = document.getElementById("chessboard");
 const languageButton = document.getElementById("language-button");
 const messageElement = document.getElementById("message");
+let stockfishEngine = null;
+let stockfishReady = false;
+let stockfishBusy = false;
 
+const STOCKFISH_PATH =
+    "./mate2/stockfish/stockfish-19-lite-single.js";
+const STOCKFISH_MOVE_TIME = 500;
+function initStockfish() {
+    if (stockfishEngine) return;
+
+    try {
+        stockfishEngine = new Worker(STOCKFISH_PATH);
+
+        stockfishEngine.onmessage = event => {
+            const message = String(event.data).trim();
+
+            if (message === "uciok") {
+                stockfishEngine.postMessage("isready");
+            }
+
+            if (message === "readyok") {
+                stockfishReady = true;
+                console.log("Stockfish ready");
+            }
+        };
+
+        stockfishEngine.onerror = error => {
+            stockfishReady = false;
+            stockfishBusy = false;
+            console.error("Stockfish error:", error);
+
+            stockfishEngine.terminate();
+            stockfishEngine = null;
+        };
+
+        stockfishEngine.postMessage("uci");
+
+    } catch (error) {
+        console.error("Stockfish initialization failed:", error);
+    }
+}
+async function waitForStockfish() {
+    const startTime = Date.now();
+
+    while (!stockfishReady) {
+        if (Date.now() - startTime >= 15000) {
+            return false;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+
+    return true;
+}
+async function getStockfishBestMove(fen) {
+    if (!(await waitForStockfish())) return null;
+    if (stockfishBusy || !stockfishEngine) return null;
+
+    stockfishBusy = true;
+
+    return new Promise(resolve => {
+        const engine = stockfishEngine;
+
+        function finish(move) {
+            clearTimeout(timer);
+            engine.removeEventListener("message", onMessage);
+            stockfishBusy = false;
+            resolve(move);
+        }
+
+        function onMessage(event) {
+            const message = String(event.data).trim();
+
+            if (message.startsWith("bestmove ")) {
+                const move = message.split(/\s+/)[1];
+
+                finish(move === "(none)" || move === "0000"
+                    ? null : move);
+            }
+        }
+
+        const timer = setTimeout(() => {
+            engine.terminate();
+            stockfishEngine = null;
+            stockfishReady = false;
+            finish(null);
+            initStockfish();
+        }, 5000);
+
+        engine.addEventListener("message", onMessage);
+
+        engine.postMessage("position fen " + fen);
+        engine.postMessage("go movetime " + STOCKFISH_MOVE_TIME);
+    });
+}
+initStockfish();
 let currentLanguage = localStorage.getItem("chessLanguage") || "en";
 
 let puzzles = [];
@@ -16,7 +113,7 @@ let examActive = false;
 const SELECTED_GROUP_KEY = "chessKidsSelectedGroup";
 
 let selectedGroup =
-    localStorage.getItem(SELECTED_GROUP_KEY) || "all";
+    localStorage.getItem(SELECTED_GROUP_KEY) || null;
 let currentPuzzleIndex = 0;
 let game = new Chess();
 let selectedSquare = null;let possibleMoves = [];// Dragging state
@@ -48,11 +145,11 @@ const translations = {
         loadError: "לא ניתן לטעון את התרגילים",
         button: "English",
         groupButton: "בחירת קבוצת תרגילים",
-        completionTitle: "כל הכבוד! 🏆",
+      completionTitle: "כל הכבוד!",
 completionDescription: "השלמתם בהצלחה את כל 90 התרגילים!",
 completionGroupsButton: "חזרה לבחירת קבוצות",
 completionNextStage: "השלב הבא: מט בשני מהלכים!",
-},completionTitle: "כל הכבוד! 🏆",
+},completionTitle: "כל הכבוד!",
 completionDescription: "השלמתם בהצלחה את כל 90 התרגילים!",
 completionGroupsButton: "חזרה לבחירת קבוצות",
     en: {
@@ -66,7 +163,7 @@ completionGroupsButton: "חזרה לבחירת קבוצות",
         loadError: "Unable to load puzzles",
      button: "עברית",
 groupButton: "Choose Puzzle Group",
-completionTitle: "Congratulations! 🏆",
+completionTitle: "Congratulations!",
 completionDescription: "You have successfully completed all 90 puzzles!",
 completionGroupsButton: "Back to Puzzle Groups",
 completionNextStage: "Next stage: Mate in Two Moves!"
@@ -76,7 +173,15 @@ completionNextStage: "Next stage: Mate in Two Moves!"
 function updateLanguage() {
     const t = translations[currentLanguage];
 const isHebrew = currentLanguage === "he";
+document.getElementById("hint-button").textContent =
+    isHebrew ? "רמז" : "Hint";
+if (messageElement.classList.contains("retry")) {
+    messageElement.textContent = t.retry;
+}
 
+if (messageElement.classList.contains("success")) {
+    messageElement.textContent = t.success;
+}
 document.getElementById("welcome-title").textContent =
     isHebrew ? "לומדים שחמט" : "Learn Chess";
 
@@ -85,6 +190,8 @@ document.getElementById("welcome-subtitle").textContent =
 
 document.getElementById("welcome-start-button").textContent =
     isHebrew ? "התחל" : "Start";
+    document.getElementById("welcome-licenses-link").textContent =
+    isHebrew ? "רישיונות וקוד פתוח" : "Licenses & Open Source";
     document.getElementById("welcome-language-button").textContent =
     isHebrew ? "English" : "עברית";
     document.documentElement.lang = currentLanguage;
@@ -95,7 +202,7 @@ document.getElementById("welcome-start-button").textContent =
     document.getElementById("instruction").textContent = t.instruction;
 
     languageButton.textContent = t.button;
-document.getElementById("group-button").textContent = t.groupButton;
+updateGroupButtonLabel();
 document.getElementById("completion-title").textContent = t.completionTitle;
 document.getElementById("completion-description").textContent = t.completionDescription;
 document.getElementById("completion-groups-button").textContent = t.completionGroupsButton;
@@ -128,8 +235,12 @@ if (!document.getElementById("exam-result-screen").hidden) {
 function updateProgress() {
     const t = translations[currentLanguage];
 
-    const groupPrefix =
-        selectedGroup && selectedGroup !== "all"
+ const groupPrefix =
+    selectedGroup === "exam"
+        ? (currentLanguage === "he"
+            ? "מבחן — "
+            : "Exam — ")
+        : selectedGroup && selectedGroup !== "all"
             ? (currentLanguage === "he"
                 ? `קבוצה ${selectedGroup} — `
                 : `Group ${selectedGroup} — `)
@@ -139,10 +250,18 @@ function updateProgress() {
         `${groupPrefix}${t.progress} ${currentPuzzleIndex + 1} ${t.of} ${puzzles.length}`;
 
     updateProgressBar();
+    updatePuzzleNavigation();
 }
 
 
 function showMessage(type) {
+    if (type === "retry" && examActive && examAttempts >= 1) {
+    messageElement.textContent = "";
+    messageElement.className = "";
+    playRetrySound();
+    return;
+}
+
     const t = translations[currentLanguage];
 
     // Restart message animation
@@ -237,7 +356,7 @@ if (possibleMoves.includes(squareName)) {
 }
 
 function handleSquareClick(squareName) {
-    if (puzzleCompleted || !puzzles.length) {
+    if (wrongMoveAnimating || puzzleCompleted || !puzzles.length) {
         return;
     }
 
@@ -292,7 +411,11 @@ function handleSquareClick(squareName) {
         drawBoard();
         return;
     }
-// Check whether the move is a pawn promotion
+if (examActive && examAttempts === 1) {
+    messageElement.textContent = "";
+    messageElement.className = "";
+}
+    // Check whether the move is a pawn promotion
 const promotionMoves = legalMoves.filter(
     move => move.promotion
 );
@@ -340,20 +463,49 @@ if (promotionMoves.length > 0) {
     } else {
         showMessage("retry");
         drawBoard();
+      animateWrongMoveDefense(from, squareName, "q", () => {
+    if (examActive) {
         registerExamMistake();
+    } else {
+        registerTrainingMistake();
     }
-}function areAllGroupsCompleted() {
+});
+    }
+}
+function areAllGroupsCompleted() {
     const groups = ["1", "2", "3", "4", "5"];
 
     return groups.every(group => {
         const key = `${PROGRESS_KEY}_${group}`;
-        const completed = Number(localStorage.getItem(key) || 0);
         const total = getPuzzlesByGroup(group).length;
+        const saved = localStorage.getItem(key + "_solved");
+
+        if (saved !== null) {
+            try {
+                const data = JSON.parse(saved);
+
+                if (!Array.isArray(data)) return false;
+
+                const solved = new Set(data.filter(index =>
+                    Number.isInteger(index) &&
+                    index >= 0 &&
+                    index < total
+                ));
+
+                return total > 0 && solved.size === total;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        const completed = Number(localStorage.getItem(key) || 0);
 
         return total > 0 && completed >= total;
     });
 }
 function advanceToNextPuzzle() {
+    markPuzzleSolved();
+
     currentPuzzleIndex++;
     saveProgress();
 
@@ -361,6 +513,21 @@ function advanceToNextPuzzle() {
 if (selectedGroup === "exam" && examActive) {
     examAttempts = 0;
     saveExamState();
+}
+if (selectedGroup !== "exam" &&
+    currentPuzzleIndex >= puzzles.length) {
+
+    const solved = getSolvedPuzzles();
+
+    if (solved.size < puzzles.length) {
+        currentPuzzleIndex = puzzles.findIndex(
+            (_, index) => !solved.has(index)
+        );
+
+        saveProgress();
+        loadPuzzle();
+        return;
+    }
 }
    if (currentPuzzleIndex >= puzzles.length) {
         if (selectedGroup === "exam") {
@@ -396,6 +563,11 @@ function showCompletionScreen() {
 document.getElementById("exam-intro-screen").hidden = false;
 }
 function loadPuzzle() {
+    animationGeneration++;
+    wrongMoveAnimating = false;
+    trainingMistakes = 0;
+document.getElementById("hint-button").hidden = true;
+
         // Restore exam safely after page refresh
     if (selectedGroup === "exam" && !examActive) {
         document.getElementById("welcome-screen").hidden = true;
@@ -448,9 +620,7 @@ function getPuzzlesByGroup(group) {
         if (group === "exam") {
         return examPuzzles;
     }
-    if (group === "all") {
-        return allPuzzles;
-    }
+    
 
     return allPuzzles.filter(puzzle => {
         const source = (puzzle.source_file || "").toLowerCase();
@@ -504,17 +674,30 @@ examPuzzles = Array.isArray(examData)
     ? examData
     : examData.puzzles || [];
     console.log("Exam puzzles loaded:", examPuzzles.length);
+
+    // Restore permanent Stage 2 access on every startup
+restoreExamState();
+
 allPuzzles = data.puzzles.filter(     
             puzzle =>
                 puzzle.app_status === "READY" &&
                 puzzle.fen
         );
-const validGroups = ["all", ...getPuzzleGroups()];
+const validGroups = getPuzzleGroups();
 
 if (!validGroups.includes(selectedGroup)) {
-    selectedGroup = "all";
-    localStorage.setItem(SELECTED_GROUP_KEY, selectedGroup);
+    selectedGroup = null;
+    localStorage.removeItem(SELECTED_GROUP_KEY);
+
+    puzzles = [];
+    currentPuzzleIndex = 0;
+
+    groupDialog.hidden = true;
+    welcomeScreen.hidden = false;
+
+    return;
 }
+
 
 puzzles = getPuzzlesByGroup(selectedGroup);
         if (puzzles.length === 0) {
@@ -801,7 +984,13 @@ document.querySelectorAll(".promotion-choice")
             } else {
                 showMessage("retry");
                 drawBoard();
-                registerExamMistake();
+             animateWrongMoveDefense(from, to, promotion, () => {
+    if (examActive) {
+        registerExamMistake();
+    } else {
+        registerTrainingMistake();
+    }
+});
             }
         });
     });
@@ -822,6 +1011,57 @@ function getProgressKey() {
     return selectedGroup === "all"
         ? PROGRESS_KEY
         : `${PROGRESS_KEY}_${selectedGroup}`;
+}
+
+function getSolvedKey() {
+    return getProgressKey() + "_solved";
+}
+function getSolvedPuzzles() {
+    const saved = localStorage.getItem(getSolvedKey());
+
+    if (saved !== null) {
+        try {
+            const data = JSON.parse(saved);
+
+            if (Array.isArray(data)) {
+                return new Set(data.filter(index =>
+                    Number.isInteger(index) &&
+                    index >= 0 &&
+                    index < puzzles.length
+                ));
+            }
+        } catch (error) {
+            console.warn("Invalid solved puzzles data");
+        }
+    }
+
+    const completed = restoreProgress();
+
+    const solved = new Set(
+        Array.from({ length: completed }, (_, index) => index)
+    );
+
+    localStorage.setItem(
+        getSolvedKey(),
+        JSON.stringify([...solved])
+    );
+
+    return solved;
+}
+function markPuzzleSolved() {
+    if (examActive || selectedGroup === "exam") return;
+
+    if (currentPuzzleIndex < 0 ||
+        currentPuzzleIndex >= puzzles.length) return;
+
+    const solved = getSolvedPuzzles();
+
+    solved.add(currentPuzzleIndex);
+
+    localStorage.setItem(
+        getSolvedKey(),
+        JSON.stringify([...solved])
+    );
 }
 function saveProgress() {
     localStorage.setItem(
@@ -871,6 +1111,10 @@ restartButton.addEventListener("click", () => {
     currentPuzzleIndex = 0;
     saveProgress();
 
+if (selectedGroup !== "exam") {
+    localStorage.setItem(getSolvedKey(), "[]");
+}
+
     selectedSquare = null;
     possibleMoves = [];
     puzzleCompleted = false;
@@ -892,7 +1136,9 @@ function updateProgressBar() {
         return;
     }
 
-    const completed = Math.min(currentPuzzleIndex, puzzles.length);
+    const completed = selectedGroup === "exam"
+    ? Math.min(currentPuzzleIndex, puzzles.length)
+    : getSolvedPuzzles().size;
     const percentage = (completed / puzzles.length) * 100;
 
     progressBar.style.width = percentage + "%";
@@ -999,7 +1245,7 @@ function selectPuzzleGroup(group) {
         document.getElementById("exam-result-screen").hidden = true;
         document.getElementById("completion-screen").hidden = true;
         examIntroScreen.hidden = false;
-
+updatePuzzleNavigation();
         return;
     }
     const selectedPuzzles = getPuzzlesByGroup(group);
@@ -1008,6 +1254,8 @@ function selectPuzzleGroup(group) {
         console.error("No puzzles in group:", group);
         return;
     }
+examActive = false;
+examAttempts = 0;
 
     selectedGroup = group;
     localStorage.setItem(SELECTED_GROUP_KEY, selectedGroup);
@@ -1067,12 +1315,39 @@ button.addEventListener("click", () => {
             : "Choose Puzzle Group";
 
     groupCancel.textContent =
-        currentLanguage === "he" ? "ביטול" : "Cancel";
+    currentLanguage === "he" ? "חזרה" : "Back";
+
+// Permanent navigation to Stage 2
+const nextStageButton =
+    document.getElementById("group-next-stage-button");
+
+nextStageButton.textContent =
+    currentLanguage === "he"
+        ? "מעבר לשלב השני"
+        : "Go to Stage 2";
+
+nextStageButton.hidden =
+    localStorage.getItem("chessKidsStage2Unlocked") !== "true";
 
     groupDialog.hidden = false;
 }
 
-groupButton.addEventListener("click", openGroupDialog);
+groupButton.addEventListener("click", () => {
+    if (examActive && selectedGroup === "exam") {
+        const question =
+            currentLanguage === "he"
+                ? "האם לצאת מהמבחן? ההתקדמות תישמר."
+                : "Exit the exam? Your progress will be saved.";
+
+        if (!confirm(question)) {
+            return;
+        }
+
+        saveExamState();
+    }
+
+    openGroupDialog();
+});
 document.getElementById("completion-groups-button")
     .addEventListener("click", () => {
         document.getElementById("completion-screen").hidden = true;
@@ -1081,34 +1356,56 @@ document.getElementById("completion-groups-button")
     });
 groupCancel.addEventListener("click", () => {
     groupDialog.hidden = true;
+
+    if (!selectedGroup) {
+        welcomeScreen.hidden = false;
+    }
 });
 
 
 // Welcome screen
 const welcomeScreen = document.getElementById("welcome-screen");
 const welcomeStartButton = document.getElementById("welcome-start-button");
-
-welcomeScreen.hidden = false;
+welcomeScreen.hidden =
+    localStorage.getItem(SELECTED_GROUP_KEY) !== null ||
+    localStorage.getItem("chessWelcomeSeen") === "true";
 
 welcomeStartButton.addEventListener("click", () => {
     welcomeScreen.hidden = true;
+    localStorage.setItem("chessWelcomeSeen", "true");
+
+    openGroupDialog();
 });
 // Exam — start button
 const examIntroScreen = document.getElementById("exam-intro-screen");
 const examStartButton = document.getElementById("exam-start-button");
 
 examStartButton.addEventListener("click", () => {
+    localStorage.setItem("chessWelcomeSeen", "true");
+    welcomeScreen.hidden = true;
     examIntroScreen.hidden = true;
 
     selectedGroup = "exam";
     localStorage.setItem(SELECTED_GROUP_KEY, selectedGroup);
 
     puzzles = examPuzzles;
-    currentPuzzleIndex = 0;
+   const savedExam = restoreExamState();
 
+if (savedExam && savedExam.active &&
+    savedExam.puzzleIndex < examPuzzles.length) {
+
+    currentPuzzleIndex = savedExam.puzzleIndex;
+    examScore = savedExam.score;
+    examAttempts = savedExam.attempts;
+
+} else {
+
+    currentPuzzleIndex = 0;
     examScore = 0;
     examAttempts = 0;
-    examActive = true;
+}
+
+examActive = true;
     saveProgress();
 saveExamState();
 
@@ -1135,6 +1432,7 @@ function showExamResults() {
     examActive = false;
     // Save completed exam state
 saveExamState();
+updateProgressBar();
     // Clear the last puzzle message
 messageElement.textContent = "";
 messageElement.className = "";
@@ -1148,6 +1446,10 @@ document.getElementById("progress").textContent =
 
 
     const passed = examScore >= 19;
+    // Permanently unlock Stage 2 after passing the exam
+if (passed) {
+    localStorage.setItem("chessKidsStage2Unlocked", "true");
+}
     const isHebrew = currentLanguage === "he";
 
     document.getElementById("chessboard").hidden = true;
@@ -1157,10 +1459,12 @@ document.getElementById("progress").textContent =
     const resultScreen =
         document.getElementById("exam-result-screen");
 
-    document.getElementById("exam-result-title").textContent =
-        passed
-            ? (isHebrew ? "כל הכבוד! 🏆" : "Congratulations! 🏆")
-            : (isHebrew ? "כדאי להמשיך להתאמן" : "Keep Practicing!");
+    document.getElementById("exam-result-logo").hidden = !passed;
+
+document.getElementById("exam-result-title").textContent =
+    passed
+        ? (isHebrew ? "כל הכבוד!" : "Congratulations!")
+        : (isHebrew ? "כדאי להמשיך להתאמן!" : "Keep Practicing!");
 
     document.getElementById("exam-result-score").textContent =
         isHebrew
@@ -1278,10 +1582,339 @@ function restoreExamState() {
         ) {
             return null;
         }
-
+// Restore Stage 2 access from a previously passed exam
+if (
+    state.active === false &&
+    state.puzzleIndex === 20 &&
+    state.score >= 19
+) {
+    localStorage.setItem("chessKidsStage2Unlocked", "true");
+}
         return state;
     } catch (error) {
         console.error("Cannot restore exam state:", error);
         return null;
     }
 }
+// Training - count incorrect attempts
+
+function registerTrainingMistake() {
+    if (examActive || selectedGroup === "exam") return;
+
+    trainingMistakes++;
+
+    if (trainingMistakes >= 2) {
+        const hintButton = document.getElementById("hint-button");
+
+        hintButton.textContent =
+            currentLanguage === "he" ? "רמז" : "Hint";
+
+        hintButton.hidden = false;
+    }
+}
+// Find a legal mating move for the hint
+function findHintMove() {
+    if (examActive || selectedGroup === "exam" || puzzleCompleted) {
+        return null;
+    }
+
+    const puzzle = puzzles[currentPuzzleIndex];
+
+    if (!puzzle || !puzzle.fen) return null;
+
+    const testGame = new Chess(puzzle.fen);
+    const legalMoves = testGame.moves({ verbose: true });
+
+    for (const move of legalMoves) {
+        testGame.move({
+            from: move.from,
+            to: move.to,
+            promotion: move.promotion || "q"
+        });
+
+        const isMate = testGame.in_checkmate();
+        testGame.undo();
+
+        if (isMate) return move;
+    }
+
+    return null;
+}
+// Display the mating move hint
+function showTrainingHint() {
+    if (trainingMistakes < 2) return;
+
+    const move = findHintMove();
+    if (!move) return;
+
+    boardElement
+        .querySelectorAll(".hint-origin, .hint-target")
+        .forEach(square => {
+            square.classList.remove("hint-origin", "hint-target");
+        });
+
+    const origin = boardElement.querySelector(
+        `[data-square="${move.from}"]`
+    );
+
+    const target = boardElement.querySelector(
+        `[data-square="${move.to}"]`
+    );
+
+    if (origin) origin.classList.add("hint-origin");
+    
+}
+
+document.getElementById("hint-button")
+    .addEventListener("click", showTrainingHint);
+    // Animate a chess piece from one square to another
+function animatePieceMove(from, to, onComplete) {
+    const generation = animationGeneration;
+
+    const fromSquare = boardElement.querySelector(
+        `[data-square="${from}"]`
+    );
+
+    const toSquare = boardElement.querySelector(
+        `[data-square="${to}"]`
+    );
+
+    const piece = fromSquare?.querySelector("img");
+
+    if (!fromSquare || !toSquare || !piece) {
+        onComplete();
+        return;
+    }
+
+    const fromRect = fromSquare.getBoundingClientRect();
+    const toRect = toSquare.getBoundingClientRect();
+
+    const dx = toRect.left - fromRect.left;
+    const dy = toRect.top - fromRect.top;
+
+    piece.classList.add("animated-piece-moving");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            if (generation !== animationGeneration) return;
+
+            piece.style.transform =
+                `translate(${dx}px, ${dy}px)`;
+        });
+    });
+
+    setTimeout(() => {
+        if (generation !== animationGeneration) return;
+
+        piece.classList.remove("animated-piece-moving");
+        piece.style.transform = "";
+
+        onComplete();
+    }, 1100);
+}
+// Choose a legal defensive move for Black
+async function chooseStockfishDefense(position) {
+    const legalMoves = position.moves({ verbose: true });
+
+    if (!legalMoves.length) return null;
+
+    try {
+        const bestMove = await getStockfishBestMove(position.fen());
+
+        if (bestMove) {
+            const reply = legalMoves.find(move =>
+                move.from === bestMove.slice(0, 2) &&
+                move.to === bestMove.slice(2, 4) &&
+                (move.promotion || "") === bestMove.slice(4)
+            );
+
+            if (reply) {
+                console.log("Stockfish defense:", bestMove);
+                return reply;
+            }
+        }
+    } catch (error) {
+        console.warn("Stockfish defense failed:", error);
+    }
+
+    console.warn("Using fallback defense");
+    return chooseBlackDefense(position);
+}
+
+
+function chooseBlackDefense(game) {
+    const replies = game.moves({ verbose: true });
+
+    if (!replies.length) return null;
+
+    const values = {
+        p: 1,
+        n: 3,
+        b: 3,
+        r: 5,
+        q: 9
+    };
+
+    let bestReply = null;
+    let bestScore = -Infinity;
+
+    for (const reply of replies) {
+        game.move({
+            from: reply.from,
+            to: reply.to,
+            promotion: reply.promotion || "q"
+        });
+
+        let score = 0;
+
+        if (game.in_checkmate()) {
+            score += 10000;
+        }
+
+        if (reply.captured) {
+            score += (values[reply.captured] || 0) * 10;
+        }
+
+        if (game.in_check()) {
+            score += 5;
+        }
+
+        game.undo();
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestReply = reply;
+        }
+    }
+
+    return bestReply;
+}
+// Display a temporary position during animation
+function showAnimationPosition(fen) {
+    const loaded = game.load(fen);
+
+    if (!loaded) return false;
+
+    selectedSquare = null;
+    possibleMoves = [];
+
+    drawBoard();
+
+    return true;
+}
+// Animate an incorrect move and Black's defense
+function animateWrongMoveDefense(from, to, promotion, onComplete) {
+    if (wrongMoveAnimating) return;
+
+    const generation = animationGeneration;
+    const originalFen = game.fen();
+    const trial = new Chess(originalFen);
+
+    const whiteMove = trial.move({
+        from: from,
+        to: to,
+        promotion: promotion || "q"
+    });
+
+    if (!whiteMove) {
+        onComplete();
+        return;
+    }
+
+    wrongMoveAnimating = true;
+
+    function restorePosition() {
+        if (generation !== animationGeneration) return;
+
+        showAnimationPosition(originalFen);
+        wrongMoveAnimating = false;
+        onComplete();
+    }
+
+    animatePieceMove(from, to, async () => {
+        if (generation !== animationGeneration) return;
+
+        showAnimationPosition(trial.fen());
+
+        const reply = await chooseStockfishDefense(trial);
+
+if (generation !== animationGeneration) return;
+
+        if (!reply) {
+            setTimeout(restorePosition, 1000);
+            return;
+        }
+
+        animatePieceMove(reply.from, reply.to, () => {
+            if (generation !== animationGeneration) return;
+
+            trial.move({
+                from: reply.from,
+                to: reply.to,
+                promotion: reply.promotion || "q"
+            });
+
+            showAnimationPosition(trial.fen());
+
+            setTimeout(restorePosition, 1000);
+        });
+    });
+}
+// Update puzzle navigation buttons
+function updateGroupButtonLabel() {
+    document.getElementById("group-button").textContent =
+        selectedGroup === "exam"
+            ? (currentLanguage === "he"
+                ? "יציאה מהמבחן"
+                : "Exit Exam")
+            : translations[currentLanguage].groupButton;
+}
+function updatePuzzleNavigation() {
+        updateGroupButtonLabel();
+
+    const navigation = document.getElementById("puzzle-navigation");
+    const prevButton = document.getElementById("prev-puzzle");
+    const nextButton = document.getElementById("next-puzzle");
+    document.getElementById("restart-button").hidden =
+        examActive || selectedGroup === "exam" || boardElement.hidden;
+    navigation.hidden =
+        examActive ||
+        selectedGroup === "exam" ||
+        boardElement.hidden ||
+        currentPuzzleIndex >= puzzles.length;
+
+    prevButton.textContent =
+        currentLanguage === "he" ? "הקודם" : "Previous";
+
+    nextButton.textContent =
+        currentLanguage === "he" ? "הבא" : "Next";
+
+    prevButton.disabled = currentPuzzleIndex <= 0;
+
+    nextButton.disabled =
+        currentPuzzleIndex >= puzzles.length - 1;
+}
+// Navigate between training puzzles
+function navigatePuzzle(direction) {
+    if (examActive || selectedGroup === "exam") return;
+
+    if (boardElement.hidden || wrongMoveAnimating || puzzleCompleted) return;
+
+    const newIndex = currentPuzzleIndex + direction;
+
+    if (newIndex < 0 || newIndex >= puzzles.length) return;
+
+    // Preserve solved puzzles before changing position
+    getSolvedPuzzles();
+
+    currentPuzzleIndex = newIndex;
+
+    saveProgress();
+    loadPuzzle();
+}
+
+document.getElementById("prev-puzzle")
+    .addEventListener("click", () => navigatePuzzle(-1));
+
+document.getElementById("next-puzzle")
+    .addEventListener("click", () => navigatePuzzle(1));

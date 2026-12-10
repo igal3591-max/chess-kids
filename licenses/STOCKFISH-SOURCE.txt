@@ -1,0 +1,79 @@
+CHESS KIDS
+STOCKFISH SOURCE CODE INFORMATION
+=====================================
+
+Component: Stockfish.js
+Version: 19.0.1
+Build: Lite Single-threaded
+
+Copyright (c) 2026, Chess.com, LLC.
+
+Distributed files:
+stockfish-19-lite-single.js
+stockfish-19-lite-single.wasm
+
+License:
+GNU General Public License, version 3 (GPLv3).
+
+Full license text:
+GPL-3.0.txt
+
+UPSTREAM PROJECT
+-------------------------------------
+
+https://github.com/nmrugg/stockfish.js
+
+Release tag: v19.0.1
+
+https://github.com/nmrugg/stockfish.js/tree/v19.0.1
+
+Original Stockfish project:
+https://github.com/official-stockfish/Stockfish
+
+SOURCE CODE DOWNLOAD
+-------------------------------------
+
+The source archive and NNUE network are
+provided alongside this document:
+
+source/stockfish.js-19.0.1.zip
+source/nn-61e7af4bb97d.nnue
+
+Upstream source archive:
+https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.1.zip
+
+NNUE network:
+https://tests.stockfishchess.org/api/nn/nn-61e7af4bb97d.nnue
+
+Network SHA-256 prefix:
+61E7AF4BB97D
+
+BUILD INFORMATION
+-------------------------------------
+
+Build instructions and scripts are included
+in the source archive.
+
+Relevant files:
+README.md
+build.js
+src/Makefile
+src/emscripten/wasm-makefile.mk
+scripts/net.sh
+
+Build configuration:
+--lite --single-threaded --no-split
+
+APPLICATION INTEGRATION
+-------------------------------------
+
+Chess Kids communicates with Stockfish
+through a separate Web Worker using
+standard UCI commands and messages.
+
+The Stockfish engine is subject to GPLv3.
+
+GNU General Public License:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+=====================================

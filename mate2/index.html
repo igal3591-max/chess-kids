@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מט בשני מסעים</title>
+
+    <style>
+        .black-piece-moving {
+    position: relative;
+    z-index: 10;
+    transition: transform 1s ease-in-out;
+    pointer-events: none;
+}
+/* Chessboard — Mate in 2 */
+
+#puzzle-area[hidden] {
+    display: none;
+}
+
+#puzzle-area {
+   margin-top: 5px;
+}
+#group-selection[hidden] {
+    display: none !important;
+}
+#chessboard {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1;
+
+    margin: 10px auto;
+    border: 4px solid #8b5e3c;
+    border-radius: 10px;
+    overflow: hidden;
+    direction: ltr;
+    box-sizing: border-box;
+}
+
+#chessboard .square {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+}
+
+#chessboard .light {
+    background-color: #f0d9b5;
+}
+
+#chessboard .dark {
+    background-color: #b58863;
+}
+
+#chessboard .square img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+}
+   
+#chessboard .hint-dot {
+    position: absolute; width: 22%; height: 22%; border-radius: 50%;
+    background: rgba(35, 150, 60, .7); pointer-events: none; z-index: 2;
+}
+#chessboard .hint-origin { box-shadow: inset 0 0 0 4px #ffcc00; }
+#chessboard .defense-arrow {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 20; overflow: visible;
+}
+.puzzle-navigation { display: flex; gap: 10px; margin: 12px 0; }
+.puzzle-navigation button {
+    flex: 1; padding: 12px 6px; font-size: 17px; font-weight: bold;
+    border: 2px solid #46a800; border-radius: 12px; background: white; cursor: pointer;
+}
+.puzzle-navigation button:disabled { opacity: .4; cursor: default; }
+#hint-button {
+    padding: 4px 16px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #46a800;
+    background: #e7f8dd;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.move-feedback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+#hint-button[hidden] {
+    display: none !important;
+}
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef6ff;
+            text-align: center;
+            color: #263238;
+        }
+
+        header {
+            background: #58cc02;
+            color: white;
+           padding: 10px 15px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        main {
+    max-width: 450px;
+    margin: 5px auto;
+    padding: 10px;
+}
+#group-info {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin: 15px 0;
+}
+        .group-button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 15px 0;
+            border: 2px solid #46a800;
+            border-radius: 15px;
+            background: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .group-button:hover {
+            background: #dff8d0;
+        }
+[hidden] {
+    display: none !important;
+}
+ #move-message {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    min-height: 30px;
+    margin: 5px 0;
+}
+#exam-intro-screen h2 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+#exam-intro-screen p {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+/* Stage 2 — Exam Certificate */
+
+#exam-certificate-screen {
+    width: min(92vw, 500px);
+    margin: 20px auto;
+    text-align: center;
+}
+
+.certificate-content {
+    background: linear-gradient(160deg, #ffffff, #eaffdf);
+    border: 3px solid #58cc02;
+    border-radius: 24px;
+    padding: 30px 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.certificate-trophy {
+    font-size: 72px;
+    margin-bottom: 15px;
+}
+
+#certificate-title {
+    color: #287a00;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#certificate-stage {
+    font-size: 26px;
+    font-weight: bold;
+    color: #315b16;
+}
+
+#certificate-description {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+#certificate-name-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 12px auto;
+}
+
+#certificate-name-label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #286600;
+}
+
+#certificate-name-input {
+    width: 100%;
+    max-width: 300px;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    border: 2px solid #58cc02;
+    border-radius: 12px;
+    background: white;
+    font-size: 18px;
+    text-align: center;
+}
+
+#certificate-student-name {
+    font-size: 26px;
+    font-weight: bold;
+    color: #286600;
+    overflow-wrap: anywhere;
+    margin: 10px auto;
+}
+
+#certificate-score {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    background: #58cc02;
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    padding: 12px 30px;
+    border-radius: 18px;
+    margin: 15px auto;
+}
+
+#certificate-date {
+    font-size: 18px;
+    color: #555555;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .certificate-content {
+        padding: 20px 12px;
+    }
+
+    .certificate-trophy {
+        font-size: 56px;
+    }
+
+    #certificate-title {
+        font-size: 28px;
+    }
+
+    #certificate-stage {
+        font-size: 22px;
+    }
+}
+@media screen {
+    .certificate-content {
+        padding: 16px 20px;
+    }
+
+    .certificate-trophy {
+        line-height: 1;
+        margin: 0 0 8px;
+    }
+
+    #certificate-title {
+        margin: 10px 0;
+    }
+
+    #certificate-stage {
+        margin: 8px 0;
+    }
+
+    #certificate-name-form {
+        margin: 8px auto;
+        gap: 4px;
+    }
+
+    #certificate-student-name {
+        margin: 6px auto;
+    }
+
+    #certificate-description {
+        margin: 8px 0;
+    }
+
+    #certificate-score {
+        margin: 8px auto;
+        padding: 8px 30px;
+    }
+
+    #certificate-date {
+        margin: 10px 0;
+    }
+
+    #certificate-print-button,
+    #certificate-back-button {
+        margin-top: 6px;
+        margin-bottom: 4px;
+        padding: 10px 16px;
+    }
+}
+
+/* Language switch button */
+
+#language-button {
+    background: white;
+    color: #333;
+    border: none;
+    border-radius: 15px;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#language-button:hover {
+    background: #e8f5e9;
+}
+
+@media (max-width: 600px) {
+    #language-button {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+}
+/* Keep chessboard direction in both languages */
+
+#chessboard {
+    direction: ltr;
+}
+/* Chessboard coordinates */
+
+#chessboard .square {
+    position: relative;
+}
+
+#chessboard .square[data-file]::after {
+    content: attr(data-file);
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#chessboard .square[data-rank]::before {
+    content: attr(data-rank);
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#chessboard .light::before,
+#chessboard .light::after {
+    color: #444444;
+}
+
+#chessboard .dark::before,
+#chessboard .dark::after {
+    color: #ffffff;
+} 
+/* Promotion selection window */
+
+#promotion-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+}
+
+#promotion-panel {
+    display: flex;
+    direction: ltr;
+    gap: 8px;
+    padding: 12px;
+    background: white;
+    border: 3px solid #58cc02;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+#promotion-panel button {
+    width: min(72px, 18vw);
+    height: min(72px, 18vw);
+    padding: 6px;
+    background: #f0d9b5;
+    border: 2px solid #b58863;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#promotion-panel button:hover {
+    background: #d9f5c4;
+    border-color: #58cc02;
+}
+
+#promotion-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+#back-to-groups {
+    margin-top: 8px;
+}    
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #exam-certificate-screen,
+    #exam-certificate-screen * {
+        visibility: visible;
+    }
+
+    #exam-certificate-screen {
+        position: absolute !important;
+        top: 30mm !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .certificate-content {
+        width: 100% !important;
+        max-width: 160mm !important;
+        box-sizing: border-box;
+        margin: 0 auto !important;
+        padding: 15mm !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    #certificate-name-form,
+    #certificate-print-button,
+    #certificate-back-button {
+        display: none !important;
+    }
+}
+/* Legal move indicators */
+.square.legal-move {
+    background-image: radial-gradient(
+        circle,
+        rgba(40, 170, 40, 0.85) 0%,
+        rgba(40, 170, 40, 0.85) 16%,
+        transparent 17%
+    );
+}
+
+.square {
+    position: relative;
+}
+
+/* Mouse and touch dragging */
+#chessboard {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#chessboard img {
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.dragged-piece {
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dragged-piece img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+/* Stage 3 permanent information screen */
+
+#stage3-info-screen[hidden],
+#stage3-parents-panel[hidden] {
+    display: none !important;
+}
+
+#stage3-info-screen {
+    width: 100%;
+    box-sizing: border-box;
+    background: #eef6fb;
+    text-align: center;
+    color: #333333;
+}
+
+.stage3-info-content {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.stage3-info-logo {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    border-radius: 18px;
+    margin: 0 auto 14px;
+}
+
+#stage3-info-title {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #287344;
+    margin: 0 0 12px;
+}
+
+#stage3-info-subtitle {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+#stage3-info-description {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin: 0 0 18px;
+}
+
+.stage3-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 24px;
+}
+
+.stage3-preview-item {
+    margin: 0;
+    min-width: 0;
+    text-align: center;
+}
+
+.stage3-preview-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+.stage3-preview-item figcaption {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 8px;
+}
+
+#stage3-parents-button {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    min-height: 56px;
+    margin: 0 auto 16px;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #ffffff;
+    background: #398c29;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#stage3-parents-button:hover {
+    background: #307a23;
+}
+
+#stage3-parents-panel {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto 16px;
+    padding: 16px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+#stage3-info-back-button {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    min-height: 36px;
+    margin: 12px auto 0;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #555555;
+    background: #e1e5e9;
+    border: 1px solid #c3c9ce;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#stage3-info-back-button:hover {
+    background: #d3d8dd;
+}
+
+@media (max-width: 480px) {
+    .stage3-info-content {
+        padding: 12px;
+    }
+
+    .stage3-preview-grid {
+        gap: 8px;
+    }
+}
+
+/* End of Stage 3 information screen */
+</style>
+<link rel="icon" type="image/png" href="../icons/chess-icon-512.png">
+</head>
+
+<body>
+
+    <header>
+        <h1>מט בשני מסעים</h1>
+        <button id="language-button" type="button">
+    English
+</button>
+    </header>
+
+    <main>
+        <div id="group-selection">
+        <h2>בחר קבוצת תרגילים</h2>
+
+        <button class="group-button" onclick="selectGroup(1)">
+            קבוצה 1 — מט ב-2 (45 תרגילים)
+        </button>
+
+        <button class="group-button" onclick="selectGroup(2)">
+            קבוצה 2 — מט ב-2+ (27 תרגילים)
+        </button>
+
+        <button class="group-button" onclick="selectGroup(3)">
+            קבוצה 3 — מט ב-2++ (27 תרגילים)
+        </button>
+<button class="group-button" id="exam-group-button">
+    <img src="../icons/chess-icon-512.png"
+         alt=""
+         width="28"
+         height="28"
+         style="vertical-align: middle; border-radius: 6px;">
+    <span id="exam-group-button-text">
+        מבחן סיום – מט ב-2 (20 תרגילים)
+    </span>
+</button>
+<!-- Return to Stage 1 -->
+<button type="button"
+        id="back-to-stage1-button"
+        onclick="window.location.href='../index.html'"
+        style="display: block;
+               width: auto;
+               max-width: 100%;
+               min-height: 36px;
+               margin: 18px auto 0;
+               padding: 8px 14px;
+               font-size: 14px;
+               font-weight: 400;
+               color: #555555;
+               background: #e1e5e9;
+               border: 1px solid #c3c9ce;
+               border-radius: 8px;
+               cursor: pointer;">
+    חזרה לשלב הראשון
+</button>
+</div>
+<section id="exam-intro-screen" hidden>
+  <h2>
+    <img src="../icons/chess-icon-512.png"
+         alt=""
+         width="48"
+         height="48"
+         style="vertical-align: middle; border-radius: 10px;">
+    <span id="exam-intro-title">
+        מבחן סיום – מט בשני מסעים
+    </span>
+</h2>
+
+    <p>במבחן 20 תרגילים.</p>
+    <p>הלבן מתחיל ונותן מט בשני מסעים.</p>
+    <p>לכל תרגיל יש שני ניסיונות.</p>
+    <p>לאחר שני ניסיונות שגויים עוברים לתרגיל הבא.</p>
+   <p>כדי לעבור את המבחן בהצלחה, יש לפתור לפחות 18 מתוך 20 תרגילים.</p>
+
+    <button class="group-button" id="exam-start-button">
+        התחלת המבחן
+    </button>
+
+    <button class="group-button" id="exam-cancel-button">
+        חזרה לבחירת קבוצות
+    </button>
+</section>
+<section id="exam-result-screen" hidden>
+
+    <div id="exam-result-icon" style="font-size: 80px;"></div>
+
+    <h2 id="exam-result-title"></h2>
+
+    <h2 id="exam-result-score"></h2>
+
+    <p id="exam-result-message"></p>
+
+    <button class="group-button" id="exam-certificate-button" hidden>
+        תעודת סיום
+    </button>
+
+    <button class="group-button" id="exam-next-stage-button" hidden>
+    המשך הלימוד
+</button>
+
+    <button class="group-button" id="exam-retry-button">
+        מבחן חוזר
+    </button>
+
+    <button class="group-button" id="exam-back-button">
+        חזרה לבחירת קבוצות
+    </button>
+
+</section>
+<!-- Stage 3 temporary screen -->
+<section id="stage3-coming-soon-screen" hidden>
+
+    <div style="text-align: center; padding: 20px;">
+
+        <img src="../icons/chess-icon-512.png"
+             alt="Chess logo"
+             width="100"
+             height="100"
+             style="border-radius: 18px;">
+
+        <h2 id="stage3-coming-soon-congratulations"
+            style="color: #287344;">
+            כל הכבוד!
+        </h2>
+
+        <p id="stage3-coming-soon-completed">
+            סיימת בהצלחה את השלב השני.
+        </p>
+
+        <h2 id="stage3-coming-soon-title">
+            שלב 3 – הקרבות
+        </h2>
+
+        <h2 id="stage3-coming-soon-status"
+            style="color: #287344;">
+            בקרוב!
+        </h2>
+
+        <p id="stage3-coming-soon-description">
+            השלב הבא נמצא בהכנה.
+        </p>
+
+        <button class="group-button"
+                id="stage3-coming-soon-back-button">
+            חזרה
+        </button>
+
+    </div>
+
+</section>
+<!-- Stage 3 permanent information screen -->
+<section id="stage3-info-screen" hidden>
+
+    <div class="stage3-info-content">
+
+        <img class="stage3-info-logo"
+             src="../icons/chess-icon-512.png"
+             alt="Chess logo">
+
+        <h2 id="stage3-info-title">
+            יסודות הטקטיקה בשחמט
+        </h2>
+
+        <h3 id="stage3-info-subtitle">
+            מט בשני מסעים באמצעות הקרבת כלי
+        </h3>
+
+        <p id="stage3-info-description">
+            יותר מ־200 תרגילים אינטראקטיביים לפיתוח ראייה טקטית
+        </p>
+
+        <div class="stage3-preview-grid">
+
+            <figure class="stage3-preview-item">
+                <img src="images/sacrifice-example-1.png"
+                     alt="Chess puzzle 1">
+                <figcaption id="stage3-preview-caption-1">
+                    מט בשני מסעים
+                </figcaption>
+            </figure>
+
+            <figure class="stage3-preview-item">
+                <img src="images/sacrifice-example-2.png"
+                     alt="Chess puzzle 2">
+                <figcaption id="stage3-preview-caption-2">
+                    מט בשני מסעים
+                </figcaption>
+            </figure>
+
+        </div>
+
+        <button type="button"
+                id="stage3-parents-button"
+                aria-expanded="false"
+                aria-controls="stage3-parents-panel">
+            מידע להורים
+        </button>
+
+        <div id="stage3-parents-panel" hidden>
+        </div>
+
+        <button type="button"
+                id="stage3-info-back-button">
+            חזרה לתוצאות המבחן
+        </button>
+
+    </div>
+
+</section>
+<section id="exam-certificate-screen" hidden>
+
+    <div class="certificate-content">
+
+       <div class="certificate-trophy">
+    <img src="../icons/chess-icon-512.png"
+         alt="Chess logo"
+         width="100"
+         height="100"
+         style="border-radius: 18px;">
+</div>
+
+        <h2 id="certificate-title">תעודת סיום</h2>
+
+        <p id="certificate-stage">מט בשני מסעים</p>
+<div id="certificate-name-form">
+    <label for="certificate-name-input"
+           id="certificate-name-label">
+        שם התלמיד/ה
+    </label>
+
+    <input type="text"
+           id="certificate-name-input"
+           placeholder="הקלידו שם מלא"
+           maxlength="60"
+           autocomplete="off"
+           dir="auto">
+</div>
+
+<p id="certificate-student-name" dir="auto" hidden></p>
+
+        <p id="certificate-description">
+            על השלמת המבחן בהצלחה
+        </p>
+
+        <div id="certificate-score"></div>
+
+        <p id="certificate-date"></p>
+<button class="group-button"
+        id="certificate-print-button"
+        type="button"
+        onclick="window.print()">
+    הדפסה / שמירה כ-PDF
+</button>
+
+
+        <button class="group-button"
+                id="certificate-back-button">
+            חזרה לתוצאות המבחן
+        </button>
+
+    </div>
+
+</section>
+<div id="promotion-overlay" hidden>
+    <div id="promotion-panel">
+        <button type="button" data-promotion="q">
+            <img src="../pieces/wQ.svg" alt="Queen">
+        </button>
+
+        <button type="button" data-promotion="r">
+            <img src="../pieces/wR.svg" alt="Rook">
+        </button>
+
+        <button type="button" data-promotion="b">
+            <img src="../pieces/wB.svg" alt="Bishop">
+        </button>
+
+        <button type="button" data-promotion="n">
+            <img src="../pieces/wN.svg" alt="Knight">
+        </button>
+    </div>
+</div>
+        <div id="group-info"></div>
+        <div id="puzzle-area" hidden>
+    <h2 id="puzzle-title"></h2>
+    <div id="chessboard"></div>
+    <div class="puzzle-navigation">
+        <button id="prev-puzzle" type="button" onclick="navigatePuzzle(-1)">תרגיל קודם</button>
+        <button id="next-puzzle" type="button" onclick="navigatePuzzle(1)">תרגיל הבא</button>
+    </div>
+  <div class="move-feedback">
+    <p id="move-message" aria-live="polite"></p>
+
+    <button id="hint-button"
+            type="button"
+            onclick="showFirstMoveHint()"
+            hidden>
+       רמז
+    </button>
+</div>
+
+<button
+    class="group-button"
+    id="back-to-groups"
+    type="button"
+    onclick="backToGroups()"
+    hidden>
+    חזרה לבחירת קבוצות
+</button>
+</div>
+    </main>
+
+    <script>
+        // Chess Kids - Sound effects
+
+let audioContext = null;
+
+function playTone(frequency, duration, delay = 0) {
+    try {
+        const AudioContextClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if (!AudioContextClass) return;
+
+        if (!audioContext) {
+            audioContext = new AudioContextClass();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        const startTime = audioContext.currentTime + delay;
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.12,
+            startTime + 0.02
+        );
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001,
+            startTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + duration + 0.01);
+
+    } catch (error) {
+        console.warn("Sound unavailable:", error);
+    }
+}
+
+// Happy sound for a correct move
+function playSuccessSound() {
+    playTone(523.25, 0.18);
+    playTone(659.25, 0.18, 0.16);
+    playTone(783.99, 0.30, 0.32);
+}
+
+// Gentle sound for an incorrect move
+function playRetrySound() {
+    playTone(392, 0.16);
+    playTone(329.63, 0.22, 0.15);
+}
+        // Stockfish engine
+
+let stockfishEngine = null;
+let stockfishReady = false;
+let stockfishBusy = false;
+
+const STOCKFISH_PATH =
+    "./stockfish/stockfish-19-lite-single.js";
+
+const STOCKFISH_MOVE_TIME = 500;
+function initStockfish() {
+    if (stockfishEngine) return;
+
+    try {
+        stockfishEngine = new Worker(STOCKFISH_PATH);
+
+        stockfishEngine.onmessage = event => {
+            const message = String(event.data).trim();
+
+            if (message === "uciok") {
+                stockfishEngine.postMessage("isready");
+            }
+
+            if (message === "readyok") {
+                stockfishReady = true;
+                console.log("Stockfish ready");
+            }
+        };
+
+        stockfishEngine.onerror = error => {
+            stockfishReady = false;
+            stockfishBusy = false;
+            console.error("Stockfish error:", error);
+
+            stockfishEngine.terminate();
+            stockfishEngine = null;
+        };
+
+        stockfishEngine.postMessage("uci");
+
+    } catch (error) {
+        console.error("Stockfish initialization failed:", error);
+    }
+}
+async function waitForStockfish() {
+    const startTime = Date.now();
+
+    while (!stockfishReady) {
+        if (Date.now() - startTime >= 15000) {
+            return false;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+
+    return true;
+}
+async function getStockfishBestMove(fen) {
+    if (!(await waitForStockfish())) return null;
+    if (stockfishBusy || !stockfishEngine) return null;
+
+    stockfishBusy = true;
+
+    return new Promise(resolve => {
+        const engine = stockfishEngine;
+
+        function finish(move) {
+            clearTimeout(timer);
+            engine.removeEventListener("message", onMessage);
+            stockfishBusy = false;
+            resolve(move);
+        }
+
+        function onMessage(event) {
+            const message = String(event.data).trim();
+
+            if (message.startsWith("bestmove ")) {
+                const move = message.split(/\s+/)[1];
+
+                finish(move === "(none)" || move === "0000"
+                    ? null : move);
+            }
+        }
+
+        const timer = setTimeout(() => {
+            engine.terminate();
+            stockfishEngine = null;
+            stockfishReady = false;
+            finish(null);
+            initStockfish();
+        }, 5000);
+
+        engine.addEventListener("message", onMessage);
+
+        engine.postMessage("position fen " + fen);
+        engine.postMessage("go movetime " + STOCKFISH_MOVE_TIME);
+    });
+}
+initStockfish();
+        let mate2Puzzles = [];
+        let currentLanguage =
+    localStorage.getItem("chessLanguage") === "en"
+        ? "en"
+        : "he";
+
+async function loadMate2Puzzles() {
+    try {
+        const response = await fetch("./mate2_puzzles_99.json");
+
+        if (!response.ok) {
+            throw new Error("שגיאה בטעינת הקובץ");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length !== 99) {
+            throw new Error("מספר התרגילים אינו 99");
+        }
+
+        mate2Puzzles = data;
+
+        console.log("Mate in 2 puzzles loaded:", mate2Puzzles.length);
+
+    } catch (error) {
+        console.error("Mate in 2 loading error:", error);
+    }
+}
+
+const mate2TrainingReady = loadMate2Puzzles();
+let mate2ExamPuzzles = [];
+let examMode = false;
+let examActive = false;
+let examScore = 0;
+let examAttempts = 0;
+let examPuzzleIndex = 0;
+let examPendingAction = null;
+let examCompletedAt = null;
+
+const EXAM_TOTAL = 20;
+const EXAM_MAX_ATTEMPTS = 2;
+const EXAM_PASS_SCORE = 18;
+const EXAM_STORAGE_KEY = "chessKidsMate2ExamState";
+const MATE2_MODE_KEY = "chessKidsMate2Mode";
+const MATE2_GROUP_KEY = "chessKidsMate2Group";
+const MATE2_PROGRESS_KEY = "chessKidsMate2Progress_";
+
+async function loadMate2ExamPuzzles() {
+    try {
+        const response = await fetch("./mate2_exam_20.json");
+
+        if (!response.ok) {
+            throw new Error("Exam loading failed");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data) || data.length !== 20) {
+            throw new Error("Expected 20 exam puzzles");
+        }
+
+        mate2ExamPuzzles = data;
+
+        console.log(
+            "Mate in 2 exam puzzles loaded:",
+            mate2ExamPuzzles.length
+        );
+
+
+    } catch (error) {
+        console.error("Mate in 2 exam loading error:", error);
+    }
+}
+
+const mate2ExamReady = loadMate2ExamPuzzles();
+function drawChessboard() {
+    const board = document.getElementById("chessboard");
+
+    if (!board) return;
+
+    board.innerHTML = "";
+
+    for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+            const square = document.createElement("div");
+
+            square.className = "square";
+
+const files = "abcdefgh";
+square.dataset.square = files[col] + (8 - row);
+if (row === 7) {
+    square.dataset.file = files[col];
+}
+
+if (col === 0) {
+    square.dataset.rank = 8 - row;
+}
+            square.classList.add(
+                (row + col) % 2 === 0 ? "light" : "dark"
+            );
+
+           square.addEventListener("click", event => {
+    if (suppressClick) {
+        suppressClick = false;
+        return;
+    }
+
+    selectSquare(event);
+});
+
+            board.appendChild(square);
+        }
+    }
+}
+    function showPosition(fen) {
+    currentGame = new Chess(fen);
+const game = currentGame;
+    const position = game.board();
+    const squares = document.querySelectorAll("#chessboard .square");
+
+squares.forEach(square => {
+    square.querySelectorAll("img").forEach(img => img.remove());
+});
+
+    position.forEach((row, rowIndex) => {
+        row.forEach((piece, colIndex) => {
+            if (!piece) return;
+
+            const square = squares[rowIndex * 8 + colIndex];
+            const img = document.createElement("img");
+
+            img.src = `../pieces/${piece.color}${piece.type.toUpperCase()}.svg`;
+            img.alt = piece.type;
+
+            square.appendChild(img);
+        });
+    });
+}    
+let currentGame = null;
+let currentPuzzle = null;
+let activeSolution = null;
+let moveStage = 1;
+let blackMoveInProgress = false;
+let currentPuzzleIndex = 0;
+let currentGroupEndIndex = 44;
+let wrongFirstMoveAttempts = 0;
+let puzzleGeneration = 0;
+let pendingTimers = [];
+let arrowTimer = null;
+let hintVisible = false;
+let currentGroupStartIndex = 0;
+
+function schedulePuzzleAction(action, delay) {
+    const generation = puzzleGeneration;
+    const timer = setTimeout(() => {
+        pendingTimers = pendingTimers.filter(t => t !== timer);
+        if (generation === puzzleGeneration) action();
+    }, delay);
+    pendingTimers.push(timer);
+}
+function clearTransientUI() {
+    puzzleGeneration++;
+    pendingTimers.forEach(clearTimeout);
+    pendingTimers = [];
+    if (arrowTimer !== null) clearTimeout(arrowTimer);
+    arrowTimer = null;
+    document.querySelectorAll("#chessboard .hint-dot, #chessboard .defense-arrow")
+        .forEach(el => el.remove());
+    document.querySelectorAll("#chessboard .square").forEach(sq => {
+       sq.classList.remove("hint-origin", "legal-move");
+        sq.style.outline = "";
+        sq.style.outlineOffset = "";
+    });
+    hintVisible = false;
+}
+function clearHint() {
+    document.querySelectorAll("#chessboard .hint-dot").forEach(el => el.remove());
+    document.querySelectorAll("#chessboard .hint-origin").forEach(el => el.classList.remove("hint-origin"));
+    hintVisible = false;
+}
+
+function showFirstMoveHint() {
+    if (!currentPuzzle || !currentGame ||
+        moveStage !== 1 || blackMoveInProgress) return;
+
+    clearHint();
+
+    selectedSquare = null;
+
+    document.querySelectorAll("#chessboard .square").forEach(sq => {
+        sq.classList.remove("legal-move");
+        sq.style.outline = "";
+        sq.style.outlineOffset = "";
+    });
+
+    const firstMoves = currentPuzzle.solutions.filter(s => s.first);
+    if (!firstMoves.length) return;
+
+    const origins = [...new Set(firstMoves.map(s => s.first.slice(0, 2)))];
+
+    origins.forEach(from => {
+        const origin = document.querySelector(
+            `#chessboard .square[data-square="${from}"]`
+        );
+
+        if (origin) origin.classList.add("hint-origin");
+    });
+
+    hintVisible = true;
+}
+
+function showDefenseArrow(from, to) {
+    document.querySelectorAll("#chessboard .defense-arrow").forEach(el => el.remove());
+    if (arrowTimer !== null) clearTimeout(arrowTimer);
+    const board = document.getElementById("chessboard");
+    const fromSquare = board.querySelector(`.square[data-square="${from}"]`);
+    const toSquare = board.querySelector(`.square[data-square="${to}"]`);
+    if (!fromSquare || !toSquare) return;
+    const boardRect = board.getBoundingClientRect();
+    const a = fromSquare.getBoundingClientRect();
+    const b = toSquare.getBoundingClientRect();
+    const x1 = (a.left + a.width / 2 - boardRect.left) / boardRect.width * 100;
+    const y1 = (a.top + a.height / 2 - boardRect.top) / boardRect.height * 100;
+    const x2 = (b.left + b.width / 2 - boardRect.left) / boardRect.width * 100;
+    const y2 = (b.top + b.height / 2 - boardRect.top) / boardRect.height * 100;
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 100 100");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.classList.add("defense-arrow");
+    const defs = document.createElementNS(svgNS, "defs");
+    const marker = document.createElementNS(svgNS, "marker");
+    marker.setAttribute("id", "defense-arrow-tip");
+    marker.setAttribute("markerWidth", "5"); marker.setAttribute("markerHeight", "5");
+    marker.setAttribute("refX", "4"); marker.setAttribute("refY", "2.5");
+    marker.setAttribute("orient", "auto"); marker.setAttribute("markerUnits", "strokeWidth");
+    const tip = document.createElementNS(svgNS, "path");
+    tip.setAttribute("d", "M 0 0 L 5 2.5 L 0 5 z");
+    tip.setAttribute("fill", "#d32f2f");
+    marker.appendChild(tip); defs.appendChild(marker); svg.appendChild(defs);
+    const line = document.createElementNS(svgNS, "line");
+    for (const [key, val] of Object.entries({x1, y1, x2, y2})) line.setAttribute(key, val);
+    line.setAttribute("stroke", "#d32f2f");
+    line.setAttribute("stroke-width", "1.8");
+    line.setAttribute("stroke-linecap", "round");
+    line.setAttribute("marker-end", "url(#defense-arrow-tip)");
+    svg.appendChild(line); board.appendChild(svg);
+    arrowTimer = setTimeout(() => { svg.remove(); arrowTimer = null; }, 1500);
+}
+function chooseFallbackDefense(trial, replies) {
+    let bestReply = null;
+    let bestScore = -Infinity;
+
+    for (const reply of replies) {
+        const test = new Chess(trial.fen());
+
+        test.move({
+            from: reply.from,
+            to: reply.to,
+            promotion: reply.promotion || "q"
+        });
+
+        if (test.in_checkmate()) {
+            return reply;
+        }
+
+        let allowsMate = false;
+
+        for (const whiteMove of test.moves()) {
+            test.move(whiteMove);
+
+            if (test.in_checkmate()) {
+                allowsMate = true;
+            }
+
+            test.undo();
+
+            if (allowsMate) break;
+        }
+
+        let score = allowsMate ? -10000 : 10000;
+
+        if (reply.captured) {
+            const values = {
+                p: 1, n: 3, b: 3,
+                r: 5, q: 9
+            };
+
+            score += (values[reply.captured] || 0) * 10;
+        }
+
+        if (test.in_check()) {
+            score += 5;
+        }
+
+        if (score > bestScore) {
+            bestScore = score;
+            bestReply = reply;
+        }
+    }
+
+    return bestReply;
+}
+async function analyzeWrongMove(from, to, promotion = "q") {
+    const trial = new Chess(currentGame.fen());
+
+    const whiteMove = trial.move({
+        from,
+        to,
+        promotion
+    });
+
+    if (!whiteMove) return null;
+
+    const replies = trial.moves({ verbose: true });
+
+    if (!replies.length) return null;
+
+    const bestMove = await getStockfishBestMove(trial.fen());
+
+    const reply = replies.find(move =>
+        move.from + move.to + (move.promotion || "") === bestMove
+    );
+
+    return {
+        fen: trial.fen(),
+        reply: reply || chooseFallbackDefense(trial, replies)
+    };
+}
+function showDefenseAfterWrongMove(from, to) {
+    const trial = new Chess(currentGame.fen());
+    const whiteMove = trial.move({from, to, promotion: "q"});
+    if (!whiteMove) return;
+    const replies = trial.moves({verbose: true});
+    if (!replies.length) return;
+    // Prefer a legal defensive reply that gives check or captures a piece.
+    const reply = replies.find(m => m.san.includes("+")) ||
+                  replies.find(m => m.flags.includes("c")) || replies[0];
+    showDefenseArrow(reply.from, reply.to);
+}
+function updateNavigationButtons() {
+    document.getElementById("prev-puzzle").disabled = currentPuzzleIndex <= currentGroupStartIndex;
+    document.getElementById("next-puzzle").disabled = currentPuzzleIndex >= currentGroupEndIndex;
+}
+function loadPuzzleAt(index) {
+    if (index < currentGroupStartIndex || index > currentGroupEndIndex) return;
+    clearTransientUI();
+    currentPuzzleIndex = index;
+    currentPuzzle = mate2Puzzles[index];
+    moveStage = 1; activeSolution = null; selectedSquare = null;
+    blackMoveInProgress = false; wrongFirstMoveAttempts = 0;
+    document.getElementById("hint-button").hidden = true;
+    document.getElementById("move-message").textContent = "";
+    const group = index < 45 ? 1 : index < 72 ? 2 : 3;
+    if (!examMode) {
+    localStorage.setItem(MATE2_MODE_KEY, "training");
+    localStorage.setItem(MATE2_GROUP_KEY, String(group));
+    localStorage.setItem(
+        MATE2_PROGRESS_KEY + group,
+        String(index)
+    );
+}
+    document.getElementById("group-info").textContent =
+    currentLanguage === "he"
+        ? `קבוצה ${group} — תרגיל ${index + 1} מתוך ${currentGroupEndIndex + 1}`
+        : `Group ${group} — Puzzle ${index + 1} of ${currentGroupEndIndex + 1}`;
+    drawChessboard();
+    showPosition(currentPuzzle.fen);
+    updateNavigationButtons();
+}
+function loadExamPuzzle() {
+    if (examPuzzleIndex >= EXAM_TOTAL) return;
+
+    clearTransientUI();
+
+    currentPuzzle = mate2ExamPuzzles[examPuzzleIndex];
+
+    moveStage = 1;
+    activeSolution = null;
+    selectedSquare = null;
+    blackMoveInProgress = false;
+    wrongFirstMoveAttempts = 0;
+
+    document.getElementById("hint-button").hidden = true;
+    document.getElementById("prev-puzzle").hidden = true;
+    document.getElementById("next-puzzle").hidden = true;
+    document.getElementById("back-to-groups").hidden = false;
+
+    document.getElementById("move-message").textContent = "";
+
+   document.getElementById("group-info").textContent =
+    currentLanguage === "he"
+        ? `מבחן סיום — תרגיל ${examPuzzleIndex + 1} מתוך ${EXAM_TOTAL}`
+        : `Final Exam — Puzzle ${examPuzzleIndex + 1} of ${EXAM_TOTAL}`;
+
+   drawChessboard();
+showPosition(currentPuzzle.fen);
+
+examPendingAction = null;
+saveExamState();
+}
+function navigatePuzzle(delta) {
+    if (!currentPuzzle || document.getElementById("puzzle-area").hidden) return;
+    loadPuzzleAt(currentPuzzleIndex + delta);
+}
+async function registerWrongFirstMove(from, to, promotion = "q") {
+    const generation = puzzleGeneration;
+
+    wrongFirstMoveAttempts++;
+    blackMoveInProgress = true;
+    selectedSquare = null;
+
+    clearHint();
+playRetrySound();
+    document.getElementById("move-message").textContent =
+        currentLanguage === "he"
+            ? "נסה שוב!"
+            : "Try again!";
+
+    function completeMistake() {
+        if (generation !== puzzleGeneration) return;
+
+        blackMoveInProgress = false;
+
+        if (wrongFirstMoveAttempts >= 2) {
+            document.getElementById("hint-button").hidden = false;
+        }
+    }
+
+    let analysis = null;
+
+    try {
+        analysis = await analyzeWrongMove(from, to, promotion);
+    } catch (error) {
+        console.error("Defense analysis error:", error);
+    }
+
+    if (generation !== puzzleGeneration) return;
+
+    if (analysis) {
+        animateWrongMoveDefense(analysis, completeMistake);
+    } else {
+        schedulePuzzleAction(completeMistake, 2000);
+    }
+}
+async function registerWrongSecondMove(from, to, promotion = "q") {
+    const generation = puzzleGeneration;
+
+    blackMoveInProgress = true;
+    selectedSquare = null;
+playRetrySound();
+    document.getElementById("move-message").textContent =
+        currentLanguage === "he"
+            ? "נסה שוב!"
+            : "Try again!";
+
+    function completeMistake() {
+        if (generation !== puzzleGeneration) return;
+
+        blackMoveInProgress = false;
+    }
+
+    let analysis = null;
+
+    try {
+        analysis = await analyzeWrongMove(from, to, promotion);
+    } catch (error) {
+        console.error("Defense analysis error:", error);
+    }
+
+    if (generation !== puzzleGeneration) return;
+
+    if (analysis) {
+        animateWrongMoveDefense(analysis, completeMistake);
+    } else {
+        schedulePuzzleAction(completeMistake, 2000);
+    }
+}
+function isCorrectSecondMove(from, to, promotion = "q") {
+    if (!currentGame || moveStage !== 2) {
+        return false;
+    }
+
+    const testGame = new Chess(currentGame.fen());
+
+    const move = testGame.move({
+        from: from,
+        to: to,
+        promotion: promotion
+    });
+
+    if (!move) {
+        return false;
+    }
+
+    return testGame.in_checkmate();
+}
+function backToGroups() {
+    localStorage.setItem(MATE2_MODE_KEY, "groups");
+    if (examMode && examActive) {
+    if (!blackMoveInProgress) {
+        saveExamState();
+    }
+
+    examMode = false;
+    examActive = false;
+}
+
+document.getElementById("prev-puzzle").hidden = false;
+document.getElementById("next-puzzle").hidden = false;
+    clearTransientUI();
+    blackMoveInProgress = false;
+    document.getElementById("group-selection").hidden = false;
+    document.getElementById("group-info").textContent = "";
+    document.getElementById("puzzle-area").hidden = true;
+    document.getElementById("back-to-groups").hidden = true;
+
+    currentPuzzle = null;
+    activeSolution = null;
+    selectedSquare = null;
+    moveStage = 1;
+    wrongFirstMoveAttempts = 0;
+}
+function saveExamState() {
+    const state = {
+        puzzleIndex: examPuzzleIndex,
+        score: examScore,
+        attempts: examAttempts,
+        active: examActive,
+        fen: currentGame ? currentGame.fen() : null,
+        moveStage: moveStage,
+        activeSolution: activeSolution,
+pendingAction: examPendingAction,
+completedAt: examCompletedAt
+    };
+
+    localStorage.setItem(
+        EXAM_STORAGE_KEY,
+        JSON.stringify(state)
+    );
+}
+function restoreExamState() {
+    try {
+        const saved = localStorage.getItem(EXAM_STORAGE_KEY);
+
+        if (!saved) return;
+
+        const state = JSON.parse(saved);
+
+        if (!Number.isInteger(state.puzzleIndex) ||
+            state.puzzleIndex < 0 ||
+            state.puzzleIndex > EXAM_TOTAL) return;
+
+        if (!Number.isInteger(state.score) ||
+            state.score < 0 ||
+            state.score > EXAM_TOTAL) return;
+
+        examMode = true;
+        localStorage.setItem(MATE2_MODE_KEY, "exam");
+        examActive = state.active === true;
+        examScore = state.score;
+        examAttempts = state.attempts;
+        examPuzzleIndex = state.puzzleIndex;
+        examPendingAction = state.pendingAction || null;
+        examCompletedAt = state.completedAt || null;
+
+if (!examActive || examPuzzleIndex >= EXAM_TOTAL) {
+    showExamResults();
+    return;
+}
+
+document.getElementById("group-selection").hidden = true;
+document.getElementById("exam-intro-screen").hidden = true;
+document.getElementById("exam-result-screen").hidden = true;
+document.getElementById("puzzle-area").hidden = false;
+if (examPendingAction === "solved") {
+    advanceExamPuzzle(true);
+    return;
+}
+
+if (examPendingAction === "skip") {
+    advanceExamPuzzle(false);
+    return;
+}
+
+if (examPendingAction === "retry") {
+    loadExamPuzzle();
+    return;
+}
+loadExamPuzzle();
+
+if (state.moveStage === 2 && state.fen && state.activeSolution) {
+    moveStage = 2;
+    activeSolution = state.activeSolution;
+
+    drawChessboard();
+    showPosition(state.fen);
+
+    document.getElementById("move-message").textContent =
+    currentLanguage === "he"
+        ? "השחור שיחק. מצאו מט!"
+        : "Black has moved. Find the checkmate!";
+
+    saveExamState();
+}
+    } catch (error) {
+        console.error("Exam restore error:", error);
+    }
+}
+async function registerExamMistake(from, to, promotion = "q") {
+    if (!examMode || !examActive) return;
+
+    const generation = puzzleGeneration;
+
+    examAttempts++;
+
+    const skip = examAttempts >= EXAM_MAX_ATTEMPTS;
+
+    examPendingAction = skip ? "skip" : "retry";
+
+    blackMoveInProgress = true;
+    selectedSquare = null;
+
+    saveExamState();
+playRetrySound();
+    document.getElementById("move-message").textContent =
+        currentLanguage === "he"
+            ? (skip
+                ? "שני ניסיונות שגויים. עוברים לתרגיל הבא."
+                : "נסה שוב! נותר ניסיון אחד.")
+            : (skip
+                ? "Two incorrect attempts. Moving to the next puzzle."
+                : "Try again! One attempt remaining.");
+
+    function completeMistake() {
+        if (generation !== puzzleGeneration) return;
+
+        if (skip) {
+            advanceExamPuzzle(false);
+        } else {
+            loadExamPuzzle();
+        }
+    }
+
+    let analysis = null;
+
+    try {
+        analysis = await analyzeWrongMove(from, to, promotion);
+    } catch (error) {
+        console.error("Defense analysis error:", error);
+    }
+
+    if (generation !== puzzleGeneration) return;
+
+    if (analysis) {
+        animateWrongMoveDefense(analysis, completeMistake);
+    } else {
+        schedulePuzzleAction(completeMistake, 2000);
+    }
+}
+function initCertificateStudentName() {
+    const nameInput =
+        document.getElementById("certificate-name-input");
+
+    const studentName =
+        document.getElementById("certificate-student-name");
+
+    nameInput.value =
+        localStorage.getItem("chessKidsStudentName") || "";
+
+    function updateStudentName() {
+        const name = nameInput.value.trim();
+
+        studentName.textContent = name;
+        studentName.hidden = !name;
+
+        localStorage.setItem("chessKidsStudentName", name);
+    }
+
+    nameInput.oninput = updateStudentName;
+
+    updateStudentName();
+}
+
+function showExamCertificate() {
+    if (examActive ||
+        examPuzzleIndex !== EXAM_TOTAL ||
+        examScore < EXAM_PASS_SCORE ||
+        !examCompletedAt) {
+        return;
+    }
+
+    document.getElementById("certificate-score").textContent =
+        `${examScore} / ${EXAM_TOTAL}`;
+
+    const completionDate = new Date(examCompletedAt);
+
+    document.getElementById("certificate-date").textContent =
+    currentLanguage === "he"
+        ? "תאריך סיום: " +
+          completionDate.toLocaleDateString("he-IL")
+        : "Completion Date: " +
+          completionDate.toLocaleDateString("en-GB");
+initCertificateStudentName();
+
+    document.getElementById("exam-result-screen").hidden = true;
+
+    document.getElementById("exam-certificate-screen").hidden = false;
+}
+function showExamResults() {
+    clearTransientUI();
+
+  examActive = false;
+examPendingAction = null;
+
+if (!examCompletedAt) {
+    examCompletedAt = new Date().toISOString();
+}
+
+saveExamState();
+    blackMoveInProgress = false;
+    selectedSquare = null;
+
+    const passed = examScore >= EXAM_PASS_SCORE;
+
+    document.getElementById("puzzle-area").hidden = true;
+    document.getElementById("group-selection").hidden = true;
+    document.getElementById("exam-intro-screen").hidden = true;
+    document.getElementById("group-info").textContent = "";
+
+    document.getElementById("exam-result-screen").hidden = false;
+
+  document.getElementById("exam-result-icon").innerHTML =
+    passed
+        ? '<img src="../icons/chess-icon-512.png" alt="Chess logo" width="100" height="100" style="border-radius: 18px;">'
+        : "💪";
+
+    document.getElementById("exam-result-title").textContent =
+    currentLanguage === "he"
+        ? (passed
+            ? "כל הכבוד! עברת את המבחן!"
+            : "סיימת את המבחן!")
+        : (passed
+            ? "Congratulations! You passed the exam!"
+            : "You completed the exam!");
+
+    document.getElementById("exam-result-score").textContent =
+    currentLanguage === "he"
+        ? `${examScore} מתוך ${EXAM_TOTAL}`
+        : `${examScore} out of ${EXAM_TOTAL}`;
+
+    document.getElementById("exam-result-message").textContent =
+    currentLanguage === "he"
+        ? (passed
+            ? ""
+            : "כדאי להמשיך להתאמן ולנסות שוב.")
+        : (passed
+            ? ""
+            : "Keep practicing and try again.");
+
+    document.getElementById("exam-certificate-button").hidden =
+        !passed;
+
+    document.getElementById("exam-next-stage-button").hidden =
+        !passed;
+}
+function advanceExamPuzzle(solved) {
+    if (!examMode || !examActive) return;
+
+    if (solved) {
+        examScore++;
+    }
+
+    examPuzzleIndex++;
+    examAttempts = 0;
+
+   if (examPuzzleIndex >= EXAM_TOTAL) {
+    examActive = false;
+    showExamResults();
+    return;
+}
+
+    loadExamPuzzle();
+}
+function openNextPuzzle() {
+    if (currentPuzzleIndex >= currentGroupEndIndex) {
+        document.getElementById("move-message").textContent =
+    currentLanguage === "he"
+        ? "כל הכבוד! סיימתם את כל התרגילים בקבוצה!"
+        : "Well done! You completed all the puzzles in this group!";
+        document.getElementById("back-to-groups").hidden = false;
+        return;
+    }
+    loadPuzzleAt(currentPuzzleIndex + 1);
+}
+function animateBlackPiece(from, to, onComplete) {
+    const generation = puzzleGeneration;
+    const fromSquare = document.querySelector(
+        `#chessboard .square[data-square="${from}"]`
+    );
+
+    const toSquare = document.querySelector(
+        `#chessboard .square[data-square="${to}"]`
+    );
+
+    const piece = fromSquare?.querySelector("img");
+
+    if (!fromSquare || !toSquare || !piece) {
+        onComplete();
+        return;
+    }
+
+    const fromRect = fromSquare.getBoundingClientRect();
+    const toRect = toSquare.getBoundingClientRect();
+
+    const dx = toRect.left - fromRect.left;
+    const dy = toRect.top - fromRect.top;
+
+    piece.classList.add("black-piece-moving");
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            piece.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+    });
+
+    schedulePuzzleAction(() => {
+        if (generation !== puzzleGeneration) return;
+        piece.classList.remove("black-piece-moving");
+        piece.style.transform = "";
+        onComplete();
+    }, 1100);
+}
+function animateWrongMoveDefense(analysis, onComplete) {
+    const originalFen = currentGame.fen();
+
+    drawChessboard();
+    showPosition(analysis.fen);
+
+    animateBlackPiece(
+        analysis.reply.from,
+        analysis.reply.to,
+        () => {
+            const trial = new Chess(analysis.fen);
+
+            trial.move({
+                from: analysis.reply.from,
+                to: analysis.reply.to,
+                promotion: analysis.reply.promotion || "q"
+            });
+
+            drawChessboard();
+            showPosition(trial.fen());
+
+            schedulePuzzleAction(() => {
+                drawChessboard();
+                showPosition(originalFen);
+
+                onComplete();
+            }, 1000);
+        }
+    );
+}
+function finishBlackMove(blackMove) {
+    if (!currentGame || !blackMove) return;
+
+    const move = currentGame.move({
+        from: blackMove.substring(0, 2),
+        to: blackMove.substring(2, 4),
+        promotion: blackMove[4] || "q"
+    });
+
+    if (!move) return;
+
+    moveStage = 2;
+    selectedSquare = null;
+blackMoveInProgress = false;
+
+    document.getElementById("hint-button").hidden = true;
+
+    drawChessboard();
+    showPosition(currentGame.fen());
+
+    document.getElementById("move-message").textContent =
+    currentLanguage === "he"
+        ? "השחור שיחק. מצאו מט!"
+        : "Black has moved. Find the checkmate!";
+        if (examMode && examActive) {
+    saveExamState();
+}
+}
+async function playBlackMove() {
+    if (!currentGame || !activeSolution) return;
+
+    const generation = puzzleGeneration;
+    const fen = currentGame.fen();
+
+    const variations = activeSolution.variations;
+
+    let blackMove = await getStockfishBestMove(fen);
+
+    if (generation !== puzzleGeneration ||
+        !currentGame ||
+        currentGame.fen() !== fen) {
+        return;
+    }
+
+    const legalMoves = currentGame.moves({ verbose: true })
+        .map(move =>
+            move.from + move.to + (move.promotion || "")
+        );
+
+    if (!blackMove || !legalMoves.includes(blackMove)) {
+        console.warn("Stockfish fallback");
+
+        blackMove = variations?.find(
+            variation => legalMoves.includes(variation.black)
+        )?.black || legalMoves[0];
+    }
+
+    if (!blackMove) {
+        blackMoveInProgress = false;
+        return;
+    }
+
+    console.log("Black defense:", blackMove);
+
+    animateBlackPiece(
+        blackMove.substring(0, 2),
+        blackMove.substring(2, 4),
+        () => {
+            finishBlackMove(blackMove);
+        }
+    );
+}
+
+function findFirstMoveSolution(from, to, promotion = "q") {
+    if (!currentPuzzle || !Array.isArray(currentPuzzle.solutions)) {
+        return null;
+    }
+
+    const move = from + to;
+    const promotionMove = move + promotion;
+
+    return currentPuzzle.solutions.find(solution =>
+        solution.first === move ||
+        solution.first === promotionMove
+    ) || null;
+}
+function isCorrectFirstMove(from, to, promotion = "q") {
+    if (!currentPuzzle || !Array.isArray(currentPuzzle.solutions)) {
+        return false;
+    }
+
+    const playedMove = from + to + promotion;
+
+    return currentPuzzle.solutions.some(solution => {
+        const correctMove = solution.first;
+
+        return correctMove === from + to ||
+               correctMove === playedMove;
+    });
+}
+let selectedSquare = null;
+// Dragging state
+let dragStartSquare = null;
+let dragStartX = 0;
+let dragStartY = 0;
+let dragMoved = false;
+let draggedPieceElement = null;
+let dragPointerId = null;
+let suppressClick = false;
+
+// Visual dragging functions
+function createDraggedPiece(piece, x, y) {
+    removeDraggedPiece();
+
+    const board = document.getElementById("chessboard");
+    const squareSize = board.clientWidth / 8;
+
+    draggedPieceElement = document.createElement("div");
+    draggedPieceElement.className = "dragged-piece";
+
+    draggedPieceElement.style.width = squareSize + "px";
+    draggedPieceElement.style.height = squareSize + "px";
+
+    const img = document.createElement("img");
+
+    img.src = `../pieces/${piece.color}${piece.type.toUpperCase()}.svg`;
+    img.alt = piece.type;
+    img.draggable = false;
+
+    draggedPieceElement.appendChild(img);
+    document.body.appendChild(draggedPieceElement);
+
+    moveDraggedPiece(x, y);
+}
+
+function moveDraggedPiece(x, y) {
+    if (!draggedPieceElement) return;
+
+    draggedPieceElement.style.left = x + "px";
+    draggedPieceElement.style.top = y + "px";
+}
+
+function removeDraggedPiece() {
+    if (draggedPieceElement) {
+        draggedPieceElement.remove();
+        draggedPieceElement = null;
+    }
+}
+
+// Mouse and touch pointer events
+const dragBoard = document.getElementById("chessboard");
+
+dragBoard.addEventListener("pointerdown", event => {
+    if (!currentGame || blackMoveInProgress) return;
+    if (!event.isPrimary || event.button !== 0) return;
+    if (dragPointerId !== null) return;
+
+    suppressClick = false;
+
+    const square = event.target.closest(".square");
+    if (!square) return;
+
+    const squareName = square.dataset.square;
+    const piece = currentGame.get(squareName);
+
+    if (!piece || piece.color !== "w") return;
+    if (currentGame.turn() !== "w") return;
+
+    dragStartSquare = squareName;
+    dragStartX = event.clientX;
+    dragStartY = event.clientY;
+    dragMoved = false;
+    dragPointerId = event.pointerId;
+});
+
+document.addEventListener("pointermove", event => {
+    if (!dragStartSquare ||
+        event.pointerId !== dragPointerId) return;
+
+    const distance = Math.hypot(
+        event.clientX - dragStartX,
+        event.clientY - dragStartY
+    );
+
+    if (distance > 10 && !dragMoved) {
+        const piece = currentGame.get(dragStartSquare);
+        if (!piece || blackMoveInProgress) return;
+
+        dragMoved = true;
+
+        createDraggedPiece(
+            piece,
+            event.clientX,
+            event.clientY
+        );
+    }
+
+    if (dragMoved) {
+        moveDraggedPiece(event.clientX, event.clientY);
+    }
+});
+
+document.addEventListener("pointerup", event => {
+    if (event.pointerId !== dragPointerId) return;
+
+    const from = dragStartSquare;
+    const wasDragged = dragMoved;
+
+    dragStartSquare = null;
+    dragPointerId = null;
+    dragMoved = false;
+
+    removeDraggedPiece();
+
+    if (!wasDragged) return;
+
+    suppressClick = true;
+    setTimeout(() => {
+        suppressClick = false;
+    }, 400);
+
+    if (!currentGame || blackMoveInProgress) return;
+
+    const target = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+    );
+
+    const square = target?.closest(".square");
+
+    if (!square || !dragBoard.contains(square)) return;
+
+    const to = square.dataset.square;
+
+    if (from === to) return;
+
+    const legalMoves = currentGame.moves({
+        square: from,
+        verbose: true
+    });
+
+    if (!legalMoves.some(move => move.to === to)) return;
+
+    clearHint();
+
+    selectedSquare = from;
+
+    selectSquare({ target: square });
+});
+
+document.addEventListener("pointercancel", event => {
+    if (event.pointerId !== dragPointerId) return;
+
+    dragStartSquare = null;
+    dragPointerId = null;
+    dragMoved = false;
+    suppressClick = false;
+
+    removeDraggedPiece();
+});
+
+function choosePromotion(from, to) {
+    const moves = currentGame.moves({
+        square: from,
+        verbose: true
+    });
+
+    const isPromotion = moves.some(
+        move => move.to === to && move.promotion
+    );
+
+    if (!isPromotion) return Promise.resolve("q");
+
+    return new Promise(resolve => {
+        const overlay = document.getElementById("promotion-overlay");
+
+        overlay.hidden = false;
+
+        overlay.onclick = event => {
+            const button = event.target.closest("[data-promotion]");
+
+            if (button || event.target === overlay) {
+                overlay.hidden = true;
+                overlay.onclick = null;
+
+                resolve(button ? button.dataset.promotion : null);
+            }
+        };
+    });
+}
+
+async function selectSquare(event) {
+    if (blackMoveInProgress) {
+    return;
+}
+    const square = event.target.closest(".square");
+    if (!square) return;
+
+    const squareName = square.dataset.square;
+if (!currentGame) return;
+
+const piece = currentGame.get(squareName);
+
+// Cancel selection on repeated tap
+if (selectedSquare === squareName) {
+    selectedSquare = null;
+
+    clearHint();
+
+    document.querySelectorAll("#chessboard .square").forEach(sq => {
+        sq.classList.remove("legal-move");
+        sq.style.outline = "";
+        sq.style.outlineOffset = "";
+    });
+
+    return;
+}
+
+if (selectedSquare && selectedSquare !== squareName) {
+    const from = selectedSquare;
+    const to = squareName;
+
+    const legalMoves = currentGame.moves({
+        square: from,
+        verbose: true
+    });
+
+    const isLegal = legalMoves.some(move =>
+        move.to === to
+    );
+
+    if (isLegal) {
+    const promotion = await choosePromotion(from, to);
+
+if (promotion === null) {
+    return;
+}
+        if (moveStage === 2) {
+    if (isCorrectSecondMove(from, to, promotion)) {
+        currentGame.move({
+            from: from,
+            to: to,
+           promotion: promotion
+        });
+
+        selectedSquare = null;
+
+        drawChessboard();
+        showPosition(currentGame.fen());
+
+        document.getElementById("move-message").textContent =
+    currentLanguage === "he"
+        ? "כל הכבוד! מט בשני מסעים!"
+        : "Well done! Checkmate in two moves!";
+playSuccessSound();
+if (examMode) {
+    blackMoveInProgress = true;
+
+examPendingAction = "solved";
+saveExamState();
+
+    schedulePuzzleAction(() => {
+        advanceExamPuzzle(true);
+    }, 1500);
+
+} else {
+    schedulePuzzleAction(openNextPuzzle, 1500);
+}
+    } else {
+        selectedSquare = null;
+     if (examMode) {
+    registerExamMistake(from, to, promotion);
+    return;
+}
+
+registerWrongSecondMove(from, to, promotion);
+    }
+
+    return;
+}
+    if (!isCorrectFirstMove(from, to, promotion)) {
+    if (examMode) {
+   registerExamMistake(from, to, promotion);
+
+    } else {
+registerWrongFirstMove(from, to, promotion);    }
+    return;
+}
+
+        activeSolution = findFirstMoveSolution(from, to, promotion);
+
+        const move = currentGame.move({
+            from: from,
+            to: to,
+           promotion: promotion
+        });
+
+        if (move) {
+    selectedSquare = null;
+    clearHint();
+    drawChessboard();
+    showPosition(currentGame.fen());
+document.getElementById("move-message").textContent =
+    currentLanguage === "he"
+        ? "כל הכבוד!"
+        : "Well done!";
+playSuccessSound();
+   if (activeSolution &&
+    Array.isArray(activeSolution.variations) &&
+    activeSolution.variations.length > 0) {
+
+        blackMoveInProgress = true;
+
+    schedulePuzzleAction(playBlackMove, 500);
+
+    }
+
+    return;
+}
+    }
+}
+if (!piece || piece.color !== "w") {
+    return;
+}
+clearHint();
+    document.querySelectorAll("#chessboard .square").forEach(s => {
+        s.style.outline = "";
+        s.style.outlineOffset = "";
+    });
+
+    selectedSquare = squareName;
+
+    square.style.outline = "4px solid #ffcc00";
+    square.style.outlineOffset = "-4px";
+
+// Show legal moves
+document.querySelectorAll(".square.legal-move").forEach(cell => {
+    cell.classList.remove("legal-move");
+});
+
+const availableMoves = currentGame.moves({
+    square: squareName,
+    verbose: true
+});
+
+availableMoves.forEach(move => {
+    const targetSquare = document.querySelector(
+        `.square[data-square="${move.to}"]`
+    );
+
+    if (targetSquare) {
+        targetSquare.classList.add("legal-move");
+    }
+});
+
+    console.log("Selected square:", selectedSquare);
+}
+function selectGroup(group) {
+    const ranges = {1: [1, 45], 2: [46, 72], 3: [73, 99]};
+    const range = ranges[group];
+    if (!range || mate2Puzzles.length !== 99) {
+        alert(
+    currentLanguage === "he"
+        ? "התרגילים עדיין נטענים. נסו שוב בעוד רגע."
+        : "The puzzles are still loading. Please try again in a moment."
+);
+        return;
+    }
+    const [start, end] = range;
+    document.getElementById("group-selection").hidden = true;
+    document.getElementById("puzzle-area").hidden = false;
+    document.getElementById("back-to-groups").hidden = false;
+    currentGroupStartIndex = start - 1;
+    currentGroupEndIndex = end - 1;
+    const savedProgress = localStorage.getItem(
+    MATE2_PROGRESS_KEY + group
+);
+
+const savedIndex = savedProgress === null
+    ? start - 1
+    : Number(savedProgress);
+
+const validIndex =
+    Number.isInteger(savedIndex) &&
+    savedIndex >= currentGroupStartIndex &&
+    savedIndex <= currentGroupEndIndex;
+
+loadPuzzleAt(validIndex ? savedIndex : start - 1);
+}
+document.getElementById("exam-group-button")
+    .addEventListener("click", function () {
+
+        if (mate2ExamPuzzles.length !== EXAM_TOTAL) {
+            return;
+        }
+
+        if (localStorage.getItem(EXAM_STORAGE_KEY)) {
+            restoreExamState();
+
+            if (examMode) return;
+        }
+
+        document.getElementById("group-selection").hidden = true;
+        document.getElementById("exam-intro-screen").hidden = false;
+    });
+
+document.getElementById("exam-cancel-button")
+    .addEventListener("click", function () {
+        document.getElementById("exam-intro-screen").hidden = true;
+        document.getElementById("group-selection").hidden = false;
+    });
+    document.getElementById("exam-start-button")
+    .addEventListener("click", function () {
+
+        if (mate2ExamPuzzles.length !== EXAM_TOTAL) {
+            alert(
+    currentLanguage === "he"
+        ? "תרגילי המבחן עדיין נטענים. נסו שוב בעוד רגע."
+        : "The exam puzzles are still loading. Please try again in a moment."
+);
+            return;
+        }
+
+        examMode = true;
+        localStorage.setItem(MATE2_MODE_KEY, "exam");
+        examActive = true;
+        examScore = 0;
+        examCompletedAt = null;
+        examAttempts = 0;
+        examPuzzleIndex = 0;
+
+        document.getElementById("exam-intro-screen").hidden = true;
+        document.getElementById("group-selection").hidden = true;
+        document.getElementById("puzzle-area").hidden = false;
+
+        loadExamPuzzle();
+    });
+    document.getElementById("exam-back-button")
+    .addEventListener("click", function () {
+
+        examMode = false;
+        examActive = false;
+
+        document.getElementById("exam-result-screen").hidden = true;
+
+        document.getElementById("prev-puzzle").hidden = false;
+        document.getElementById("next-puzzle").hidden = false;
+
+        backToGroups();
+    });
+    document.getElementById("exam-retry-button")
+    .addEventListener("click", function () {
+
+        document.getElementById("exam-result-screen").hidden = true;
+
+        document.getElementById("exam-start-button").click();
+    });
+
+    document.getElementById("exam-certificate-button")
+    .addEventListener("click", showExamCertificate);
+// Stage 3 temporary screen navigation
+
+document.getElementById("exam-next-stage-button")
+    .addEventListener("click", () => {
+
+        if (examActive || examScore < EXAM_PASS_SCORE) {
+            return;
+        }
+
+        document.getElementById("exam-result-screen").hidden = true;
+
+        document.getElementById("stage3-coming-soon-screen").hidden = false;
+
+    });
+
+document.getElementById("stage3-coming-soon-back-button")
+    .addEventListener("click", () => {
+
+        document.getElementById("stage3-coming-soon-screen").hidden = true;
+
+        document.getElementById("exam-result-screen").hidden = false;
+
+    });
+
+    document.getElementById("certificate-back-button")
+    .addEventListener("click", () => {
+        document.getElementById("exam-certificate-screen").hidden = true;
+        document.getElementById("exam-result-screen").hidden = false;
+    });
+
+    function updateLanguage() {
+    const isHebrew = currentLanguage === "he";
+    const messageElement = document.getElementById("move-message");
+
+const messageTranslations = [
+    ["נסה שוב!", "Try again!"],
+    ["כל הכבוד!", "Well done!"],
+    ["השחור שיחק. מצאו מט!", "Black has moved. Find the checkmate!"],
+    ["כל הכבוד! מט בשני מסעים!", "Well done! Checkmate in two moves!"],
+    ["נסה שוב! נותר ניסיון אחד.", "Try again! One attempt remaining."],
+    ["שני ניסיונות שגויים. עוברים לתרגיל הבא.", "Two incorrect attempts. Moving to the next puzzle."],
+    ["נסה שוב! החץ מציג תגובה אפשרית של השחור.", "Try again! The arrow shows a possible reply by Black."],
+    ["כל הכבוד! סיימתם את כל התרגילים בקבוצה!", "Well done! You completed all the puzzles in this group!"]
+];
+
+for (const [he, en] of messageTranslations) {
+    if (messageElement.textContent === he ||
+        messageElement.textContent === en) {
+        messageElement.textContent = isHebrew ? he : en;
+        break;
+    }
+}
+    if (!examMode && currentPuzzle &&
+    !document.getElementById("puzzle-area").hidden) {
+
+    const group = currentPuzzleIndex < 45
+        ? 1
+        : currentPuzzleIndex < 72 ? 2 : 3;
+
+    document.getElementById("group-info").textContent =
+        isHebrew
+            ? `קבוצה ${group} — תרגיל ${currentPuzzleIndex + 1} מתוך ${currentGroupEndIndex + 1}`
+            : `Group ${group} — Puzzle ${currentPuzzleIndex + 1} of ${currentGroupEndIndex + 1}`;
+}
+    if (examMode && examActive) {
+    document.getElementById("group-info").textContent =
+        isHebrew
+            ? `מבחן סיום — תרגיל ${examPuzzleIndex + 1} מתוך ${EXAM_TOTAL}`
+            : `Final Exam — Puzzle ${examPuzzleIndex + 1} of ${EXAM_TOTAL}`;
+}
+    if (!examActive && examCompletedAt) {
+    const passed = examScore >= EXAM_PASS_SCORE;
+
+    document.getElementById("exam-result-title").textContent =
+        isHebrew
+            ? (passed
+                ? "כל הכבוד! עברת את המבחן!"
+                : "סיימת את המבחן!")
+            : (passed
+                ? "Congratulations! You passed the exam!"
+                : "You completed the exam!");
+
+    document.getElementById("exam-result-score").textContent =
+        isHebrew
+            ? `${examScore} מתוך ${EXAM_TOTAL}`
+            : `${examScore} out of ${EXAM_TOTAL}`;
+
+    document.getElementById("exam-result-message").textContent =
+        isHebrew
+            ? (passed
+              ? ""
+                : "כדאי להמשיך להתאמן ולנסות שוב.")
+            : (passed
+                ? ""
+                : "Keep practicing and try again.");
+}
+    document.querySelector("header h1").textContent =
+    isHebrew
+        ? "מט בשני מסעים"
+        : "Mate in Two Moves";
+    document.getElementById("exam-group-button-text").textContent =
+    isHebrew
+        ? "מבחן סיום – מט ב-2 (20 תרגילים)"
+        : "Final Exam – Mate in Two (20 Puzzles)";
+        
+        document.getElementById("back-to-stage1-button").textContent =
+    isHebrew
+        ? "חזרה לשלב הראשון"
+        : "Back to Stage 1";
+
+        document.getElementById("exam-start-button").textContent =
+    isHebrew
+        ? "התחלת המבחן"
+        : "Start Exam";
+
+document.getElementById("exam-cancel-button").textContent =
+    isHebrew
+        ? "חזרה לבחירת קבוצות"
+        : "Back to Puzzle Groups";
+        const examIntro = document.getElementById("exam-intro-screen");
+
+document.getElementById("exam-intro-title").textContent =
+    isHebrew
+        ? "מבחן סיום – מט בשני מסעים"
+        : "Final Exam – Mate in Two";
+
+const examRules = examIntro.querySelectorAll("p");
+
+examRules[0].textContent = isHebrew
+    ? "במבחן 20 תרגילים."
+    : "The exam contains 20 puzzles.";
+
+examRules[1].textContent = isHebrew
+    ? "הלבן מתחיל ונותן מט בשני מסעים."
+    : "White to move and checkmate in two moves.";
+
+examRules[2].textContent = isHebrew
+    ? "לכל תרגיל יש שני ניסיונות."
+    : "You have two attempts for each puzzle.";
+
+examRules[3].textContent = isHebrew
+    ? "לאחר שני ניסיונות שגויים עוברים לתרגיל הבא."
+    : "After two incorrect attempts, you move to the next puzzle.";
+
+examRules[4].textContent = isHebrew
+    ? "כדי לעבור את המבחן בהצלחה, יש לפתור לפחות 18 מתוך 20 תרגילים."
+: "To pass the exam, you must solve at least 18 out of 20 puzzles.";
+    document.querySelector("#group-selection h2").textContent =
+    isHebrew
+        ? "בחר קבוצת תרגילים"
+        : "Choose a Puzzle Group";
+        const groupButtons = document.querySelectorAll(
+    "#group-selection .group-button"
+);
+
+groupButtons[0].textContent = isHebrew
+    ? "קבוצה 1 — מט ב-2 (45 תרגילים)"
+    : "Group 1 — Mate in 2 (45 Puzzles)";
+
+groupButtons[1].textContent = isHebrew
+    ? "קבוצה 2 — מט ב-2+ (27 תרגילים)"
+    : "Group 2 — Mate in 2+ (27 Puzzles)";
+
+groupButtons[2].textContent = isHebrew
+    ? "קבוצה 3 — מט ב-2++ (27 תרגילים)"
+    : "Group 3 — Mate in 2++ (27 Puzzles)";
+    document.getElementById("prev-puzzle").textContent =
+    isHebrew ? "תרגיל קודם" : "Previous Puzzle";
+
+document.getElementById("next-puzzle").textContent =
+    isHebrew ? "תרגיל הבא" : "Next Puzzle";
+
+document.getElementById("back-to-groups").textContent =
+    isHebrew
+        ? "חזרה לבחירת קבוצות"
+        : "Back to Puzzle Groups";
+
+document.getElementById("hint-button").textContent =
+    isHebrew ? "רמז" : "Hint";
+    document.getElementById("exam-certificate-button").textContent =
+    isHebrew
+        ? "תעודת סיום"
+        : "Certificate of Completion";
+
+document.getElementById("exam-next-stage-button").textContent =
+    isHebrew
+        ? "המשך הלימוד"
+        : "Continue Learning";
+// Stage 3 temporary screen translations
+
+document.getElementById("stage3-coming-soon-congratulations").textContent =
+    isHebrew
+        ? "כל הכבוד!"
+        : "Congratulations!";
+
+document.getElementById("stage3-coming-soon-completed").textContent =
+    isHebrew
+        ? "סיימת בהצלחה את השלב השני."
+        : "You have successfully completed Stage 2.";
+
+document.getElementById("stage3-coming-soon-title").textContent =
+    isHebrew
+        ? "שלב 3 – הקרבות"
+        : "Stage 3 – Sacrifices";
+
+document.getElementById("stage3-coming-soon-status").textContent =
+    isHebrew
+        ? "בקרוב!"
+        : "Coming soon!";
+
+document.getElementById("stage3-coming-soon-description").textContent =
+    isHebrew
+        ? "השלב הבא נמצא בהכנה."
+        : "The next stage is under development.";
+
+document.getElementById("stage3-coming-soon-back-button").textContent =
+    isHebrew
+        ? "חזרה"
+        : "Back";
+
+document.getElementById("exam-retry-button").textContent =
+    isHebrew
+        ? "מבחן חוזר"
+        : "Retake Exam";
+
+document.getElementById("exam-back-button").textContent =
+    isHebrew
+        ? "חזרה לבחירת קבוצות"
+        : "Back to Puzzle Groups";
+        document.getElementById("certificate-title").textContent =
+    isHebrew
+        ? "תעודת סיום"
+        : "Certificate of Completion";
+
+document.getElementById("certificate-stage").textContent =
+    isHebrew
+        ? "מט בשני מסעים"
+        : "Mate in Two Moves";
+document.getElementById("certificate-name-label").textContent =
+    isHebrew
+        ? "שם התלמיד/ה"
+        : "Student's name";
+
+document.getElementById("certificate-name-input").placeholder =
+    isHebrew
+        ? "הקלידו שם מלא"
+        : "Enter full name";
+
+
+document.getElementById("certificate-description").textContent =
+    isHebrew
+        ? "על השלמת המבחן בהצלחה"
+        : "For Successfully Completing the Exam";
+document.getElementById("certificate-print-button").textContent =
+    isHebrew
+        ? "הדפסה / שמירה כ-PDF"
+        : "Print / Save as PDF";
+
+
+document.getElementById("certificate-back-button").textContent =
+    isHebrew
+        ? "חזרה לתוצאות המבחן"
+        : "Back to Exam Results";
+        if (examCompletedAt) {
+    const completionDate = new Date(examCompletedAt);
+
+    document.getElementById("certificate-date").textContent =
+        isHebrew
+            ? "תאריך סיום: " +
+              completionDate.toLocaleDateString("he-IL")
+            : "Completion Date: " +
+              completionDate.toLocaleDateString("en-GB");
+}
+
+    document.documentElement.lang = currentLanguage;
+    document.documentElement.dir = isHebrew ? "rtl" : "ltr";
+
+    document.getElementById("language-button").textContent =
+        isHebrew ? "English" : "עברית";
+}
+
+document.getElementById("language-button")
+    .addEventListener("click", () => {
+        currentLanguage =
+            currentLanguage === "he" ? "en" : "he";
+
+        localStorage.setItem("chessLanguage", currentLanguage);
+
+        updateLanguage();
+    });
+
+updateLanguage();
+// Restore the last Mate 2 mode
+async function restoreMate2Mode() {
+    await Promise.all([
+        mate2TrainingReady,
+        mate2ExamReady
+    ]);
+
+    const mode = localStorage.getItem(MATE2_MODE_KEY);
+
+    if (mode === "training") {
+        const group = Number(
+            localStorage.getItem(MATE2_GROUP_KEY)
+        );
+
+        if ([1, 2, 3].includes(group) &&
+            mate2Puzzles.length === 99) {
+            selectGroup(group);
+        }
+    } else if (mode === "exam") {
+        if (mate2ExamPuzzles.length === EXAM_TOTAL) {
+            restoreExamState();
+        }
+    }
+}
+
+window.addEventListener("load", restoreMate2Mode, {
+    once: true
+});
+ </script>
+<script src="../chess.min.js"></script>
+</body>
+</html>

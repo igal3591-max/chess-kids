@@ -64,10 +64,10 @@ h2 {
 
 #progress {
     background: #ffffff;
-    border-radius: 20px;
-    padding: 15px;
-    margin: 20px auto;
-    font-size: 20px;
+    border-radius: 16px;
+    padding: 6px 12px;
+    margin: 6px auto;
+    font-size: 18px;
     font-weight: bold;
     box-shadow: 0 4px 10px rgba(0,0,0,0.08);
 }
@@ -76,6 +76,7 @@ h2 {
 
 #chessboard {
     width: 100%;
+    box-sizing: border-box;
     max-width: 480px;
     aspect-ratio: 1 / 1;
     margin: 20px auto;
@@ -112,12 +113,16 @@ h2 {
 /* Feedback message */
 
 #message {
-    min-height: 65px;
-    margin-top: 20px;
-    padding: 15px;
-    font-size: 26px;
+    min-height: 0;
+    margin-top: 6px;
+    padding: 8px 14px;
+    font-size: 24px;
     font-weight: bold;
-    border-radius: 15px;
+    border-radius: 12px;
+}
+
+#message:empty {
+    display: none;
 }
 
 #message.success {
@@ -219,13 +224,10 @@ h2 {
     z-index: 2;
 }
 
-/* Show a ring when a capture is possible */
+/* Hide the indicator on capture squares */
 
 .square.possible-move:has(.chess-piece)::after {
-    width: 80%;
-    height: 80%;
-    background: transparent;
-    border: 5px solid rgba(40, 167, 69, 0.65);
+    display: none;
 }/* Prepare chessboard for mouse and touch dragging */
 
 #chessboard {
@@ -575,14 +577,45 @@ h2 {
     margin-bottom: 15px;
 }
 
-#group-cancel {
-    padding: 10px 20px;
-    border-radius: 10px;
-    border: 2px solid #cccccc;
-    background: white;
-    font-size: 16px;
+/* Navigation between stages */
+
+.group-navigation-row {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.group-navigation-row #group-cancel,
+.group-navigation-row #group-next-stage-button {
+    flex: 0 1 50%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 6px;
+    margin: 0;
+    box-sizing: border-box;
+    border-radius: 8px;
+    border: 1px solid #c3c9ce;
+    background: #e1e5e9;
+    color: #555555;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
     cursor: pointer;
-}/* Improved puzzle group selection */
+}
+
+.group-navigation-row #group-cancel:hover,
+.group-navigation-row #group-next-stage-button:hover {
+    background: #d3d8dd;
+}
+
+.group-navigation-row #group-next-stage-button[hidden] {
+    display: none !important;
+}
+/* Improved puzzle group selection */
 
 #group-list {
     display: grid;
@@ -927,4 +960,175 @@ body:has(#exam-intro-screen:not([hidden])) #restart-button,
 body:has(#exam-intro-screen:not([hidden])) #group-button,
 body:has(#exam-intro-screen:not([hidden])) #message {
     display: none !important;
+}
+/* Hint button */
+#hint-button {
+    display: block;
+    margin: 4px auto;
+    padding: 8px 24px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#hint-button[hidden] {
+    display: none;
+}
+/* Training hint markers */
+#chessboard .hint-origin {
+    box-shadow: inset 0 0 0 4px #00c853;
+}
+
+#chessboard .hint-target {
+    position: relative;
+}
+
+#chessboard .hint-target::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30%;
+    height: 30%;
+    transform: translate(-50%, -50%);
+    background-color: #00c853;
+    border-radius: 50%;
+    z-index: 5;
+    pointer-events: none;
+}
+/* Animated chess piece movement */
+#chessboard .animated-piece-moving {
+    position: relative;
+    z-index: 100;
+    transition: transform 1s ease-in-out;
+    pointer-events: none;
+}
+/* Puzzle navigation buttons */
+#puzzle-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 4px auto;
+}
+
+#puzzle-navigation[hidden] {
+    display: none;
+}
+
+#puzzle-navigation button {
+    min-width: 100px;
+    padding: 10px 16px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#puzzle-navigation button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+/* Compact move feedback */
+
+.move-feedback {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px auto;
+}
+
+.move-feedback #hint-button {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.move-feedback #message {
+    margin: 0;
+}
+
+.move-feedback #hint-button[hidden] {
+    display: none !important;
+}
+
+.move-feedback #message:empty {
+    display: none;
+}
+/* Compact header layout */
+
+header {
+    padding: 5px 8px;
+    gap: 10px;
+}
+
+header h1 {
+    font-size: 23px;
+    line-height: 1.2;
+}
+
+#language-button {
+    padding: 6px 14px;
+    font-size: 16px;
+}
+
+main h2 {
+    margin: 4px 0;
+}
+/* Hide application interface during welcome screen */
+body:has(#welcome-screen:not([hidden])) > :not(#welcome-screen) {
+    display: none !important;
+}
+/* Final compact mobile layout */
+@media (max-width: 600px) {
+
+    header {
+        padding: 4px 6px;
+        gap: 5px;
+    }
+
+    header h1 {
+        font-size: 18px;
+        line-height: 1.15;
+        margin: 0;
+    }
+
+    #language-button {
+        font-size: 14px;
+        padding: 5px 12px;
+        margin: 0;
+    }
+
+    main {
+        margin: 2px auto;
+        padding: 4px;
+    }
+
+    main h2 {
+        font-size: 18px;
+        margin: 3px 0;
+    }
+
+    #progress {
+        font-size: 16px;
+        padding: 4px 8px;
+        margin: 3px auto;
+    }
+
+    .progress-container {
+        height: 8px;
+        margin: 3px auto 5px;
+    }
+
+    #restart-button,
+    #group-button {
+        margin: 3px;
+    }
 }

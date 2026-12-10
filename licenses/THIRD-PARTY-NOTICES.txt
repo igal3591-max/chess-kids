@@ -1,0 +1,64 @@
+CHESS KIDS
+THIRD-PARTY SOFTWARE AND ASSET NOTICES
+=====================================
+
+This application uses the following third-party
+software and graphical assets.
+
+1. STOCKFISH.JS
+-------------------------------------
+Version: 19.0.1
+Build: Lite Single-threaded
+
+Copyright (c) 2026, Chess.com, LLC.
+
+Based on Stockfish by T. Romstad, M. Costalba,
+J. Kiiski, G. Linscott and other contributors.
+
+Neural networks by Chris Bao (sscg13).
+
+License: GNU General Public License, version 3.
+
+Project:
+https://github.com/nmrugg/stockfish.js
+
+Original Stockfish project:
+https://github.com/official-stockfish/Stockfish
+
+License file: GPL-3.0.txt
+
+2. CHESS.JS
+-------------------------------------
+Version: 0.10.3
+
+Copyright (c) 2020, Jeff Hlywa.
+All rights reserved.
+
+License: BSD-2-Clause.
+
+Project:
+https://github.com/jhlywa/chess.js
+
+License file: chess-js-LICENSE.txt
+
+3. CHESS PIECE GRAPHICS — CBURNETT
+-------------------------------------
+Author: Colin M. L. Burnett.
+
+License: GNU General Public License,
+version 2 or later.
+
+Source:
+https://github.com/lichess-org/lila/tree/master/public/piece/cburnett
+
+Upstream licensing information:
+https://github.com/lichess-org/lila/blob/master/COPYING.md
+
+License file: GPL-2.0.txt
+
+-------------------------------------
+
+The third-party components remain subject to
+their respective licenses.
+
+All copyright and license notices are retained.

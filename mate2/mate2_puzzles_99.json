@@ -1,0 +1,2293 @@
+[
+  {
+    "id": 1,
+    "fen": "8/3k4/7R/6R1/8/8/8/6K1 w - - 0 1",
+    "solution": "Solution: 1. Rg7!+\n1. ... Kd8/c8/e8 2. Rh8#",
+    "solutions": [
+    {
+        "first": "g5g7",       "variations": [
+  {
+    "black": "d7c8",
+    "mates": ["h6h8"]
+  },
+  {
+    "black": "d7d8",
+    "mates": ["h6h8"]
+  },
+  {
+    "black": "d7e8",
+    "mates": ["h6h8"]
+  }
+]
+    }
+]
+  },
+  {
+    "id": 2,
+    "fen": "8/R7/K2R4/8/8/8/8/k7 w - - 0 1",
+    "solution": "Solution: 1. Rb6! [2. Kb7#]\n1. ... Ka2 2. Kb7#",
+    "solutions": [
+    {
+        "first": "d6b6",
+       "variations": [
+  {
+    "black": "a1a2",
+    "mates": ["a6b7"]
+  }
+]
+    }
+]
+  },
+  {
+    "id": 3,
+    "fen": "4k3/5R2/8/6K1/6R1/8/8/8 w - - 0 1",
+    "solution": "Solution: 1. Kf6! [2. Rg8#]\n1. ... Kd8 2. Rg8#",
+    "solutions": [
+    {
+        "first": "g5f6",
+      "variations": [
+  {
+    "black": "e8d8",
+    "mates": ["g4g8"]
+  }
+]
+    }
+]
+  },
+  {
+    "id": 4,
+    "fen": "5k2/1K2R1R1/8/8/8/8/8/8 w - - 0 1",
+    "solution": "Solution: 1. Rec7! waiting\n1. ... Ke8 2. Rc8, Rg8#",
+    "solutions": [
+    {
+        "first": "e7c7",
+       "variations": [
+  {
+    "black": "f8e8",
+    "mates": ["c7c8", "g7g8"]
+  }
+]
+    }
+]
+  },
+  {
+    "id": 5,
+    "fen": "1k6/8/8/8/8/8/8/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Rf7\n1... Kc8 2. Ra8#",
+    "solutions": [
+      {
+        "first": "f1f7",
+        "variations": [
+          {
+            "black": "b8c8",
+            "mates": [
+              "a1a8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "1mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 6,
+    "fen": "2k5/8/8/8/8/8/R7/1R4K1 w - - 0 1",
+    "solution": "Solution 1: 1. Ra7\n1... Kd8 2. Rb8#",
+    "solutions": [
+      {
+        "first": "a2a7",
+        "variations": [
+          {
+            "black": "c8d8",
+            "mates": [
+              "b1b8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "1mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 7,
+    "fen": "5k2/8/6R1/8/8/8/7R/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rh7\n1... Ke8 2. Rg8#",
+    "solutions": [
+      {
+        "first": "h2h7",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g6g8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "1mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 8,
+    "fen": "7k/R7/8/5K2/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Kg6\n1... Kg8 2. Ra8#",
+    "solutions": [
+      {
+        "first": "f5g6",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "a7a8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "1mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 9,
+    "fen": "8/k1K4R/8/8/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Rh6\n1... Ka8 2. Ra6#",
+    "solutions": [
+      {
+        "first": "h7h6",
+        "variations": [
+          {
+            "black": "a7a8",
+            "mates": [
+              "h6a6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "1mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 10,
+    "fen": "5k2/8/4K3/3R4/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Rg5\n1... Ke8 2. Rg8#",
+    "solutions": [
+      {
+        "first": "d5g5",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g5g8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 11,
+    "fen": "5k2/8/4K1R1/8/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Rg5\n1... Ke8 2. Rg8#\n\nSolution 2: 1. Rg4\n1... Ke8 2. Rg8#\n\nSolution 3: 1. Rg3\n1... Ke8 2. Rg8#\n\nSolution 4: 1. Rg2\n1... Ke8 2. Rg8#\n\nSolution 5: 1. Rg1\n1... Ke8 2. Rg8#",
+    "solutions": [
+      {
+        "first": "g6g5",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g5g8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "g6g4",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g4g8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "g6g3",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g3g8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "g6g2",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g2g8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "g6g1",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "g1g8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 12,
+    "fen": "3k4/8/4K3/8/8/8/8/2R5 w - - 0 1",
+    "solution": "Solution 1: 1. Rc6\n1... Ke8 2. Rc8#\n\nSolution 2: 1. Rc5\n1... Ke8 2. Rc8#\n\nSolution 3: 1. Rc4\n1... Ke8 2. Rc8#\n\nSolution 4: 1. Rc3\n1... Ke8 2. Rc8#\n\nSolution 5: 1. Rc2\n1... Ke8 2. Rc8#",
+    "solutions": [
+      {
+        "first": "c1c6",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "c6c8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "c1c5",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "c5c8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "c1c4",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "c4c8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "c1c3",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "c3c8"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "c1c2",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "c2c8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 13,
+    "fen": "k7/8/2K5/3R4/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Kc7\n1... Ka7 2. Ra5#\n\nSolution 2: 1. Kb6\n1... Kb8 2. Rd8#",
+    "solutions": [
+      {
+        "first": "c6c7",
+        "variations": [
+          {
+            "black": "a8a7",
+            "mates": [
+              "d5a5"
+            ]
+          }
+        ]
+      },
+      {
+        "first": "c6b6",
+        "variations": [
+          {
+            "black": "a8b8",
+            "mates": [
+              "d5d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 14,
+    "fen": "8/8/8/8/8/8/5K1k/6R1 w - - 0 1",
+    "solution": "Solution 1: 1. Rg3\n1... Kh1 2. Rh3#",
+    "solutions": [
+      {
+        "first": "g1g3",
+        "variations": [
+          {
+            "black": "h2h1",
+            "mates": [
+              "g3h3"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 15,
+    "fen": "7k/Q7/8/4K3/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Kf6\n1... Kg8 2. Qg7#",
+    "solutions": [
+      {
+        "first": "e5f6",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "a7g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 16,
+    "fen": "2Q2K2/8/7k/8/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Qg4\n1... Kh7 2. Qg7# / Qh5#",
+    "solutions": [
+      {
+        "first": "c8g4",
+        "variations": [
+          {
+            "black": "h6h7",
+            "mates": [
+              "g4g7",
+              "g4h5"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 17,
+    "fen": "5k2/8/3K4/8/8/8/8/7Q w - - 0 1",
+    "solution": "Solution 1: 1. Qh7\n1... Ke8 2. Qg8# / Qe7#",
+    "solutions": [
+      {
+        "first": "h1h7",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "h7g8",
+              "h7e7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 18,
+    "fen": "4k3/8/8/4K3/8/8/7Q/8 w - - 0 1",
+    "solution": "Solution 1: 1. Ke6\n1... Kf8 2. Qh8#\n1... Kd8 2. Qb8#",
+    "solutions": [
+      {
+        "first": "e5e6",
+        "variations": [
+          {
+            "black": "e8f8",
+            "mates": [
+              "h2h8"
+            ]
+          },
+          {
+            "black": "e8d8",
+            "mates": [
+              "h2b8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "2mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 19,
+    "fen": "4k3/8/7R/8/8/7Q/8/4K3 w - - 0 1",
+    "solution": "Solution 1: 1. Rh7\n1... Kf8 2. Qc8#\n1... Kd8 2. Qd7#",
+    "solutions": [
+      {
+        "first": "h6h7",
+        "variations": [
+          {
+            "black": "e8f8",
+            "mates": [
+              "h3c8"
+            ]
+          },
+          {
+            "black": "e8d8",
+            "mates": [
+              "h3d7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 20,
+    "fen": "7k/8/2R5/8/8/8/6K1/6Q1 w - - 0 1",
+    "solution": "Solution 1: 1. Qa7\n1... Kg8 2. Rc8#",
+    "solutions": [
+      {
+        "first": "g1a7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "c6c8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 21,
+    "fen": "4r1k1/R5pp/4q1P1/8/8/8/7Q/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qxh7+\n1... Kf8 2. Qxg7#",
+    "solutions": [
+      {
+        "first": "h2h7",
+        "variations": [
+          {
+            "black": "g8f8",
+            "mates": [
+              "h7g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 22,
+    "fen": "4r1k1/R5pp/5qP1/8/8/8/7Q/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qxh7+\n1... Kf8 2. Qh8#",
+    "solutions": [
+      {
+        "first": "h2h7",
+        "variations": [
+          {
+            "black": "g8f8",
+            "mates": [
+              "h7h8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 23,
+    "fen": "5r1k/RR5p/5rp1/8/8/8/6PP/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rxh7+\n1... Kg8 2. Rag7#",
+    "solutions": [
+      {
+        "first": "b7h7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "a7g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 24,
+    "fen": "4r1k1/5p2/4r1p1/6P1/7R/7R/5P2/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rh8+\n1... Kg7 2. R3h7#",
+    "solutions": [
+      {
+        "first": "h4h8",
+        "variations": [
+          {
+            "black": "g8g7",
+            "mates": [
+              "h3h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 25,
+    "fen": "5r1k/R5pp/5rP1/8/8/8/5PK1/7R w - - 0 1",
+    "solution": "Solution 1: 1. Rxh7+\n1... Kg8 2. Raxg7#",
+    "solutions": [
+      {
+        "first": "h1h7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "a7g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 26,
+    "fen": "4q1k1/R5p1/5P2/8/8/8/4pP2/6KR w - - 0 1",
+    "solution": "Solution 1: 1. Rxg7+\n1... Kf8 2. Rh8#",
+    "solutions": [
+      {
+        "first": "a7g7",
+        "variations": [
+          {
+            "black": "g8f8",
+            "mates": [
+              "h1h8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 27,
+    "fen": "3r2k1/3r1ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1",
+    "solution": "Solution 1: 1. Re8+\n1... Rxe8 2. Rxe8#",
+    "solutions": [
+      {
+        "first": "e2e8",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "e1e8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "3mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 28,
+    "fen": "5r1k/5pp1/8/5N2/8/8/6K1/R7 w - - 0 1",
+    "solution": "Solution 1: 1. Rh1+\n1... Kg8 2. Ne7#",
+    "solutions": [
+      {
+        "first": "a1h1",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "f5e7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 29,
+    "fen": "5rk1/5pp1/8/5N2/8/8/6K1/R7 w - - 0 1",
+    "solution": "Solution 1: 1. Ne7+\n1... Kh8 2. Rh1#\n1... Kh7 2. Rh1#",
+    "solutions": [
+      {
+        "first": "f5e7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "a1h1"
+            ]
+          },
+          {
+            "black": "g8h7",
+            "mates": [
+              "a1h1"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 30,
+    "fen": "5rk1/5p2/6p1/6P1/6N1/8/6K1/7R w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kg7 2. Rh7#",
+    "solutions": [
+      {
+        "first": "g4f6",
+        "variations": [
+          {
+            "black": "g8g7",
+            "mates": [
+              "h1h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 31,
+    "fen": "5r1k/5p2/5Np1/6P1/8/8/6K1/R7 w - - 0 1",
+    "solution": "Solution 1: 1. Rh1+\n1... Kg7 2. Rh7#",
+    "solutions": [
+      {
+        "first": "a1h1",
+        "variations": [
+          {
+            "black": "h8g7",
+            "mates": [
+              "h1h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 32,
+    "fen": "5bk1/R7/6p1/8/4N3/r7/6P1/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Rh7#",
+    "solutions": [
+      {
+        "first": "e4f6",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "a7h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 33,
+    "fen": "4r1k1/R5p1/7P/6N1/8/8/8/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rxg7+\n1... Kh8 2. Nf7#\n1... Kf8 2. Nh7#",
+    "solutions": [
+      {
+        "first": "a7g7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "g5f7"
+            ]
+          },
+          {
+            "black": "g8f8",
+            "mates": [
+              "g5h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 34,
+    "fen": "6r1/k1p5/1p6/8/8/8/6B1/4R1K1 w - - 0 1",
+    "solution": "Solution 1: 1. Ra1+\n1... Kb8 2. Ra8#",
+    "solutions": [
+      {
+        "first": "e1a1",
+        "variations": [
+          {
+            "black": "a7b8",
+            "mates": [
+              "a1a8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 35,
+    "fen": "k7/2p5/1r6/8/B7/8/8/R5K1 w - - 0 1",
+    "solution": "Solution 1: 1. Bc6+\n1... Kb8 2. Ra8#",
+    "solutions": [
+      {
+        "first": "a4c6",
+        "variations": [
+          {
+            "black": "a8b8",
+            "mates": [
+              "a1a8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 36,
+    "fen": "1k6/2p5/1r6/8/8/5B2/6K1/7R w - - 0 1",
+    "solution": "Solution 1: 1. Rh8+\n1... Ka7 2. Ra8#",
+    "solutions": [
+      {
+        "first": "h1h8",
+        "variations": [
+          {
+            "black": "b8a7",
+            "mates": [
+              "h8a8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "4mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 37,
+    "fen": "8/5K1k/8/8/8/8/8/2BB4 w - - 0 1",
+    "solution": "Solution 1: 1. Bc2+\n1... Kh8 2. Bb2#",
+    "solutions": [
+      {
+        "first": "d1c2",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "c1b2"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 38,
+    "fen": "7k/8/6KB/8/8/8/8/3B4 w - - 0 1",
+    "solution": "Solution 1: 1. Bg7+\n1... Kg8 2. Bb3#",
+    "solutions": [
+      {
+        "first": "h6g7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "d1b3"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 39,
+    "fen": "3k4/8/3K4/5B2/8/2B5/1p6/8 w - - 0 1",
+    "solution": "Solution 1: 1. Bd7\n1... b1=Q 2. Bf6#\n1... b1=R 2. Bf6#\n1... b1=B 2. Bf6# / Ba5#\n1... b1=N 2. Bf6# / Ba5#",
+    "solutions": [
+      {
+        "first": "f5d7",
+        "variations": [
+          {
+            "black": "b2b1q",
+            "mates": [
+              "c3f6"
+            ]
+          },
+          {
+            "black": "b2b1r",
+            "mates": [
+              "c3f6"
+            ]
+          },
+          {
+            "black": "b2b1b",
+            "mates": [
+              "c3f6",
+              "c3a5"
+            ]
+          },
+          {
+            "black": "b2b1n",
+            "mates": [
+              "c3f6",
+              "c3a5"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 40,
+    "fen": "4rr1k/5p1p/6p1/4N3/3B4/8/8/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Nxf7+\n1... Kg8 2. Nh6#",
+    "solutions": [
+      {
+        "first": "e5f7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "f7h6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 41,
+    "fen": "r4r1k/5p1p/6p1/4N3/3B4/8/8/5K2 w - - 0 1",
+    "solution": "Solution 1: 1. Nxg6+\n1... Kg8 2. Ne7#",
+    "solutions": [
+      {
+        "first": "e5g6",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "g6e7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 42,
+    "fen": "5rk1/8/6KB/3N4/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Ne7+\n1... Kh8 2. Bg7#",
+    "solutions": [
+      {
+        "first": "d5e7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "h6g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 43,
+    "fen": "4r2k/8/6KB/3N4/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. Bg7+\n1... Kg8 2. Nf6#",
+    "solutions": [
+      {
+        "first": "h6g7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "d5f6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 44,
+    "fen": "4r1k1/5p1p/6P1/4q3/8/7Q/8/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qxh7+\n1... Kf8 2. Qxf7#",
+    "solutions": [
+      {
+        "first": "h3h7",
+        "variations": [
+          {
+            "black": "g8f8",
+            "mates": [
+              "h7f7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 45,
+    "fen": "3r2k1/Q4p1p/6P1/8/7q/8/8/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qxf7+\n1... Kh8 2. g7#",
+    "solutions": [
+      {
+        "first": "a7f7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "g6g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "5mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 46,
+    "fen": "k7/8/KP6/8/8/8/5B2/8 w - - 0 1",
+    "solution": "Solution 1: 1. b7+\n1... Kb8 2. Bg3#",
+    "solutions": [
+      {
+        "first": "b6b7",
+        "variations": [
+          {
+            "black": "a8b8",
+            "mates": [
+              "f2g3"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 47,
+    "fen": "8/k1K5/8/1P6/8/8/8/5B2 w - - 0 1",
+    "solution": "Solution 1: 1. b6+\n1... Ka8 2. Bg2#",
+    "solutions": [
+      {
+        "first": "b5b6",
+        "variations": [
+          {
+            "black": "a7a8",
+            "mates": [
+              "f1g2"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 48,
+    "fen": "8/k1K5/8/1P6/8/8/4p1B1/8 w - - 0 1",
+    "solution": "Solution 1: 1. Bb7\n1... e1=Q 2. b6#\n1... e1=R 2. b6#\n1... e1=B 2. b6#\n1... e1=N 2. b6#",
+    "solutions": [
+      {
+        "first": "g2b7",
+        "variations": [
+          {
+            "black": "e2e1q",
+            "mates": [
+              "b5b6"
+            ]
+          },
+          {
+            "black": "e2e1r",
+            "mates": [
+              "b5b6"
+            ]
+          },
+          {
+            "black": "e2e1b",
+            "mates": [
+              "b5b6"
+            ]
+          },
+          {
+            "black": "e2e1n",
+            "mates": [
+              "b5b6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 49,
+    "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+    "solution": "Solution 1: 1. c8=R\n1... Ka6 2. Ra8#",
+    "solutions": [
+      {
+        "first": "c7c8r",
+        "variations": [
+          {
+            "black": "a7a6",
+            "mates": [
+              "c8a8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 50,
+    "fen": "8/8/3K3R/k7/8/8/2P5/8 w - - 0 1",
+    "solution": "Solution 1: 1. Kc5\n1... Ka4 2. Ra6#",
+    "solutions": [
+      {
+        "first": "d6c5",
+        "variations": [
+          {
+            "black": "a5a4",
+            "mates": [
+              "h6a6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 51,
+    "fen": "8/8/k7/2P5/2K5/8/8/7R w - - 0 1",
+    "solution": "Solution 1: 1. Rh7\n1... Ka5 2. Ra7#",
+    "solutions": [
+      {
+        "first": "h1h7",
+        "variations": [
+          {
+            "black": "a6a5",
+            "mates": [
+              "h7a7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 52,
+    "fen": "1k6/1P6/K1P5/8/8/8/p7/8 w - - 0 1",
+    "solution": "Solution 1: 1. Kb6\n1... a1=Q 2. c7#\n1... a1=R 2. c7#\n1... a1=B 2. c7#\n1... a1=N 2. c7#",
+    "solutions": [
+      {
+        "first": "a6b6",
+        "variations": [
+          {
+            "black": "a2a1q",
+            "mates": [
+              "c6c7"
+            ]
+          },
+          {
+            "black": "a2a1r",
+            "mates": [
+              "c6c7"
+            ]
+          },
+          {
+            "black": "a2a1b",
+            "mates": [
+              "c6c7"
+            ]
+          },
+          {
+            "black": "a2a1n",
+            "mates": [
+              "c6c7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 53,
+    "fen": "k7/8/KPP5/8/8/8/1p6/8 w - - 0 1",
+    "solution": "Solution 1: 1. c7\n1... b1=Q 2. c8=Q# / c8=R#\n1... b1=R 2. c8=Q# / c8=R#\n1... b1=B 2. c8=Q# / c8=R# / b7#\n1... b1=N 2. c8=Q# / c8=R# / b7#",
+    "solutions": [
+      {
+        "first": "c6c7",
+        "variations": [
+          {
+            "black": "b2b1q",
+            "mates": [
+              "c7c8q",
+              "c7c8r"
+            ]
+          },
+          {
+            "black": "b2b1r",
+            "mates": [
+              "c7c8q",
+              "c7c8r"
+            ]
+          },
+          {
+            "black": "b2b1b",
+            "mates": [
+              "c7c8q",
+              "c7c8r",
+              "b6b7"
+            ]
+          },
+          {
+            "black": "b2b1n",
+            "mates": [
+              "c7c8q",
+              "c7c8r",
+              "b6b7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 54,
+    "fen": "k7/8/KPP5/8/8/8/2p5/8 w - - 0 1",
+    "solution": "Solution 1: 1. c7\n1... c1=Q 2. b7#\n1... c1=R 2. b7#\n1... c1=B 2. c8=Q# / c8=R# / b7#\n1... c1=N 2. c8=Q# / c8=R# / b7#",
+    "solutions": [
+      {
+        "first": "c6c7",
+        "variations": [
+          {
+            "black": "c2c1q",
+            "mates": [
+              "b6b7"
+            ]
+          },
+          {
+            "black": "c2c1r",
+            "mates": [
+              "b6b7"
+            ]
+          },
+          {
+            "black": "c2c1b",
+            "mates": [
+              "c7c8q",
+              "c7c8r",
+              "b6b7"
+            ]
+          },
+          {
+            "black": "c2c1n",
+            "mates": [
+              "c7c8q",
+              "c7c8r",
+              "b6b7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "6mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 55,
+    "fen": "5r1k/7B/5q1Q/8/8/8/6PP/7K w - - 0 1",
+    "solution": "Solution 1: 1. Bg6+\n1... Kg8 2. Qh7#",
+    "solutions": [
+      {
+        "first": "h7g6",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "h6h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 56,
+    "fen": "5r1k/6p1/7p/8/8/7Q/1B3qPP/7K w - - 0 1",
+    "solution": "Solution 1: 1. Qxh6+\n1... Kg8 2. Qxg7#",
+    "solutions": [
+      {
+        "first": "h3h6",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "h6g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 57,
+    "fen": "4r1k1/5p2/7p/4q1N1/8/1Q6/6PP/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qxf7+\n1... Kh8 2. Qh7#",
+    "solutions": [
+      {
+        "first": "b3f7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "f7h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 58,
+    "fen": "4b1k1/8/7p/6N1/5q2/3Q4/6PP/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qh7+\n1... Kf8 2. Ne6#",
+    "solutions": [
+      {
+        "first": "d3h7",
+        "variations": [
+          {
+            "black": "g8f8",
+            "mates": [
+              "g5e6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 59,
+    "fen": "6r1/6pk/8/6PP/8/1q6/1B6/1KQ5 w - - 0 1",
+    "solution": "Solution 1: 1. g6+\n1... Kh8 2. Qh6#",
+    "solutions": [
+      {
+        "first": "g5g6",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "c1h6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 60,
+    "fen": "7k/7p/4b3/2Q5/2q5/P7/1P6/1K6 w - - 0 1",
+    "solution": "Solution 1: 1. Qf8+\n1... Bg8 2. Qf6#",
+    "solutions": [
+      {
+        "first": "c5f8",
+        "variations": [
+          {
+            "black": "e6g8",
+            "mates": [
+              "f8f6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 61,
+    "fen": "5rk1/pb4pp/1p1q1P2/3N4/2B2P2/8/PPP5/2K4R w - - 0 1",
+    "solution": "Solution 1: 1. Ne7+\n1... Kh8 2. Ng6#",
+    "solutions": [
+      {
+        "first": "d5e7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "e7g6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 62,
+    "fen": "5rk1/pb4pp/1p1q4/3N4/2B2P2/8/PPP5/2K4R w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Rxh7#",
+    "solutions": [
+      {
+        "first": "d5f6",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "h1h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 63,
+    "fen": "r1bqkb1r/ppp2ppp/2np4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w - - 0 1",
+    "solution": "Solution 1: 1. Bxf7+\n1... Ke7 2. Nd5#",
+    "solutions": [
+      {
+        "first": "c4f7",
+        "variations": [
+          {
+            "black": "e8e7",
+            "mates": [
+              "c3d5"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "7mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 64,
+    "fen": "8/5Qpk/5b1p/8/4N3/8/4q1PP/7K w - - 0 1",
+    "solution": "Solution 1: 1. Nxf6+\n1... Kh8 2. Qg8# / Qf8#",
+    "solutions": [
+      {
+        "first": "e4f6",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "f7g8",
+              "f7f8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 1
+  },
+  {
+    "id": 65,
+    "fen": "2r2k2/2r2P2/4PQ2/2q5/8/1B6/6PP/7K w - - 0 1",
+    "solution": "Solution 1: 1. e7+\n1... Rxe7 2. Qh8# / Qh6#\n1... Qxe7 2. Qh8# / Qh6#",
+    "solutions": [
+      {
+        "first": "e6e7",
+        "variations": [
+          {
+            "black": "c7e7",
+            "mates": [
+              "f6h8",
+              "f6h6"
+            ]
+          },
+          {
+            "black": "c5e7",
+            "mates": [
+              "f6h8",
+              "f6h6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 2
+  },
+  {
+    "id": 66,
+    "fen": "6k1/2r4p/4p1pQ/8/2q1n3/8/5PPP/3R2K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rd8+\n1... Kf7 2. Qf8#",
+    "solutions": [
+      {
+        "first": "d1d8",
+        "variations": [
+          {
+            "black": "g8f7",
+            "mates": [
+              "h6f8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 3
+  },
+  {
+    "id": 67,
+    "fen": "3q4/7k/3p2p1/2nBr1P1/2PQ4/8/7P/3R2K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qh4+\n1... Kg7 2. Qh6#",
+    "solutions": [
+      {
+        "first": "d4h4",
+        "variations": [
+          {
+            "black": "h7g7",
+            "mates": [
+              "h4h6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 4
+  },
+  {
+    "id": 68,
+    "fen": "r2q1rk1/pp3ppp/2n2n2/3p4/3P2N1/3Q4/PPB2PPP/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Nxf6+\n1... Kh8 2. Qxh7#\n1... Qxf6 2. Qxh7#\n1... gxf6 2. Qxh7#",
+    "solutions": [
+      {
+        "first": "g4f6",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "d3h7"
+            ]
+          },
+          {
+            "black": "d8f6",
+            "mates": [
+              "d3h7"
+            ]
+          },
+          {
+            "black": "g7f6",
+            "mates": [
+              "d3h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 5
+  },
+  {
+    "id": 69,
+    "fen": "8/p4pkp/4p1p1/3p3P/3Pq2Q/8/PPr3P1/R5K1 w - - 0 1",
+    "solution": "Solution 1: 1. h6+\n1... Kh8 2. Qd8#\n1... Kg8 2. Qd8#\n1... Kf8 2. Qd8#",
+    "solutions": [
+      {
+        "first": "h5h6",
+        "variations": [
+          {
+            "black": "g7h8",
+            "mates": [
+              "h4d8"
+            ]
+          },
+          {
+            "black": "g7g8",
+            "mates": [
+              "h4d8"
+            ]
+          },
+          {
+            "black": "g7f8",
+            "mates": [
+              "h4d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 6
+  },
+  {
+    "id": 70,
+    "fen": "6k1/p4rbp/4p1p1/3pQ3/4q3/1P6/PB4PP/2R3K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rc8+\n1... Bf8 2. Qh8#\n1... Rf8 2. Qxg7#",
+    "solutions": [
+      {
+        "first": "c1c8",
+        "variations": [
+          {
+            "black": "g7f8",
+            "mates": [
+              "e5h8"
+            ]
+          },
+          {
+            "black": "f7f8",
+            "mates": [
+              "e5g7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 7
+  },
+  {
+    "id": 71,
+    "fen": "r3rR2/p5kp/3p2p1/2pQq1Nn/8/1P6/P5PP/R5K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qg8+\n1... Kh6 2. Nf7#",
+    "solutions": [
+      {
+        "first": "d5g8",
+        "variations": [
+          {
+            "black": "g7h6",
+            "mates": [
+              "g5f7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 8
+  },
+  {
+    "id": 72,
+    "fen": "Q4q1k/6p1/3p1rP1/2p5/1pP5/1P6/8/4R1K1 w - - 0 1",
+    "solution": "Solution 1: 1. Qh1+\n1... Kg8 2. Qh7#",
+    "solutions": [
+      {
+        "first": "a8h1",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "h1h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "8mt2.pbm",
+    "number": 9
+  },
+  {
+    "id": 73,
+    "fen": "R2B3k/p7/2q3p1/8/8/8/PP6/K7 w - - 0 1",
+    "solution": "Solution 1: 1. Bf6+\n1... Kh7 2. Rh8#",
+    "solutions": [
+      {
+        "first": "d8f6",
+        "variations": [
+          {
+            "black": "h8h7",
+            "mates": [
+              "a8h8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 1
+  },
+  {
+    "id": 74,
+    "fen": "rnbk1br1/pp2pp1p/2p2p2/8/8/8/qPPB2PP/2KR1B1R w - - 0 1",
+    "solution": "Solution 1: 1. Ba5+\n1... Ke8 2. Rd8#",
+    "solutions": [
+      {
+        "first": "d2a5",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "d1d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 2
+  },
+  {
+    "id": 75,
+    "fen": "r1bk1b1r/ppp2ppp/8/8/4n1q1/8/PPPB2PP/2KR1B1R w - - 0 1",
+    "solution": "Solution 1: 1. Bg5+\n1... Ke8 2. Rd8#",
+    "solutions": [
+      {
+        "first": "d2g5",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "d1d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 3
+  },
+  {
+    "id": 76,
+    "fen": "rnbk1b1r/pp3ppp/2p5/4q3/4n3/8/PPPB1PPP/2KR1BNR w - - 0 1",
+    "solution": "Solution 1: 1. Bg5+\n1... Ke8 2. Rd8#\n1... Kc7 2. Bd8#",
+    "solutions": [
+      {
+        "first": "d2g5",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "d1d8"
+            ]
+          },
+          {
+            "black": "d8c7",
+            "mates": [
+              "g5d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 4
+  },
+  {
+    "id": 77,
+    "fen": "2brq2r/ppk2ppp/5b2/3Pn3/8/2BB4/PP1R2PP/1KR5 w - - 0 1",
+    "solution": "Solution 1: 1. Bxe5+\n1... Kd7 2. Rc7#\n1... Kb6 2. Bc7#",
+    "solutions": [
+      {
+        "first": "c3e5",
+        "variations": [
+          {
+            "black": "c7d7",
+            "mates": [
+              "c1c7"
+            ]
+          },
+          {
+            "black": "c7b6",
+            "mates": [
+              "e5c7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 5
+  },
+  {
+    "id": 78,
+    "fen": "2bk3r/1pr2ppp/4p3/4P3/3N1P2/pPq5/P1PR2PP/1KR5 w - - 0 1",
+    "solution": "Solution 1: 1. Nc6+\n1... Ke8 2. Rd8#",
+    "solutions": [
+      {
+        "first": "d4c6",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "d2d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 6
+  },
+  {
+    "id": 79,
+    "fen": "r1b1k2r/pppNnppp/8/1B1q4/8/B7/P4PPP/R3R1K1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kf8 2. Bxe7#\n1... Kd8 2. Bxe7#",
+    "solutions": [
+      {
+        "first": "d7f6",
+        "variations": [
+          {
+            "black": "e8f8",
+            "mates": [
+              "a3e7"
+            ]
+          },
+          {
+            "black": "e8d8",
+            "mates": [
+              "a3e7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 7
+  },
+  {
+    "id": 80,
+    "fen": "5r2/ppR2N1k/1n3qpb/1b5p/8/1B6/P4PPP/4R1K1 w - - 0 1",
+    "solution": "Solution 1: 1. Ng5+\n1... Kh8 2. Rh7#",
+    "solutions": [
+      {
+        "first": "f7g5",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "c7h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 8
+  },
+  {
+    "id": 81,
+    "fen": "r1bk3r/pp2ppbp/6p1/4q3/3N4/4B3/PPP2PPP/2KR3R w - - 0 1",
+    "solution": "Solution 1: 1. Ne6+\n1... Ke8 2. Rd8#",
+    "solutions": [
+      {
+        "first": "d4e6",
+        "variations": [
+          {
+            "black": "d8e8",
+            "mates": [
+              "d1d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double  check1.pbm",
+    "number": 9
+  },
+  {
+    "id": 82,
+    "fen": "r4knr/pppb2pp/1q6/3p4/4PB2/2P1P3/P5PP/RN3RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Bd6+\n1... Ke8 2. Rf8#",
+    "solutions": [
+      {
+        "first": "f4d6",
+        "variations": [
+          {
+            "black": "f8e8",
+            "mates": [
+              "f1f8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 1
+  },
+  {
+    "id": 83,
+    "fen": "r5r1/ppp4k/2bp1p1p/8/4R3/2P1P1P1/PPB1q2P/R5K1 w - - 0 1",
+    "solution": "Solution 1: 1. Re7+\n1... Kh8 2. Rh7#",
+    "solutions": [
+      {
+        "first": "e4e7",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "e7h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 2
+  },
+  {
+    "id": 84,
+    "fen": "r3r3/ppp2p1k/2bp1Bp1/7P/3P2q1/2PB2P1/PP6/2K4R w - - 0 1",
+    "solution": "Solution 1: 1. hxg6+\n1... Kg8 2. Rh8#",
+    "solutions": [
+      {
+        "first": "h5g6",
+        "variations": [
+          {
+            "black": "h7g8",
+            "mates": [
+              "h1h8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 3
+  },
+  {
+    "id": 85,
+    "fen": "r3rbk1/ppp3p1/3p3p/3N2q1/3P4/P1PQ4/BP3PPP/5RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Qh7#",
+    "solutions": [
+      {
+        "first": "d5f6",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "d3h7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 4
+  },
+  {
+    "id": 86,
+    "fen": "r4r1k/ppq4p/2n1p2p/2P1Np2/5P2/P7/1BQ3PP/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf7+\n1... Kg8 2. Nxh6#",
+    "solutions": [
+      {
+        "first": "e5f7",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "f7h6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 5
+  },
+  {
+    "id": 87,
+    "fen": "6k1/p2p1r2/1pnPp2p/5p2/3q2N1/P5R1/5P1P/6K1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Rg8#\n1... Kf8 2. Rg8#",
+    "solutions": [
+      {
+        "first": "g4f6",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "g3g8"
+            ]
+          },
+          {
+            "black": "g8f8",
+            "mates": [
+              "g3g8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 6
+  },
+  {
+    "id": 88,
+    "fen": "5q2/ppp2rpk/1b1p4/6p1/4N3/3B4/PPP3P1/2KR4 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Rh1#\n1... Kh6 2. Rh1#",
+    "solutions": [
+      {
+        "first": "e4f6",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "d1h1"
+            ]
+          },
+          {
+            "black": "h7h6",
+            "mates": [
+              "d1h1"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 7
+  },
+  {
+    "id": 89,
+    "fen": "3q1rk1/ppp3p1/1b1p4/3Np1N1/4P3/P7/BP3PPP/5RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Ne7+\n1... Kh8 2. Ng6#",
+    "solutions": [
+      {
+        "first": "d5e7",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "e7g6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 8
+  },
+  {
+    "id": 90,
+    "fen": "r4r2/ppp3pk/1bnp3p/4N3/4N2q/P2B4/1PP2PPP/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Ng6#",
+    "solutions": [
+      {
+        "first": "e4f6",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "e5g6"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check2.pbm",
+    "number": 9
+  },
+  {
+    "id": 91,
+    "fen": "r4r1k/pp3p2/1qb1p1p1/4R2p/8/1P6/PBP2PPP/3R2K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rxh5+\n1... Kg8 2. Rh8#",
+    "solutions": [
+      {
+        "first": "e5h5",
+        "variations": [
+          {
+            "black": "h8g8",
+            "mates": [
+              "h5h8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 1
+  },
+  {
+    "id": 92,
+    "fen": "r2q1r2/p1p1bppk/1pb1p3/4P3/PR2N3/3BB3/2P2PPP/1R4K1 w - - 0 1",
+    "solution": "Solution 1: 1. Nf6+\n1... Kh8 2. Rh4#",
+    "solutions": [
+      {
+        "first": "e4f6",
+        "variations": [
+          {
+            "black": "h7h8",
+            "mates": [
+              "b4h4"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 2
+  },
+  {
+    "id": 93,
+    "fen": "r1bq1bnr/ppp2k1p/2np1pN1/4p2Q/3PP3/8/PPP2PPP/R1B1K2R w - - 0 1",
+    "solution": "Solution 1: 1. Nxe5+\n1... Kg7 2. Qf7#\n1... Ke7 2. Qf7#\n1... Ke6 2. Qf7#",
+    "solutions": [
+      {
+        "first": "g6e5",
+        "variations": [
+          {
+            "black": "f7g7",
+            "mates": [
+              "h5f7"
+            ]
+          },
+          {
+            "black": "f7e7",
+            "mates": [
+              "h5f7"
+            ]
+          },
+          {
+            "black": "f7e6",
+            "mates": [
+              "h5f7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 3
+  },
+  {
+    "id": 94,
+    "fen": "r2q1bnr/ppp1k1pp/3p1p2/1Bn1N1B1/8/8/PPP2PPP/R2bR1K1 w - - 0 1",
+    "solution": "Solution 1: 1. Ng6+\n1... Kf7 2. Nxh8#",
+    "solutions": [
+      {
+        "first": "e5g6",
+        "variations": [
+          {
+            "black": "e7f7",
+            "mates": [
+              "g6h8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 4
+  },
+  {
+    "id": 95,
+    "fen": "r1b1rbk1/ppp1qNpp/3p4/5p2/3n1B2/1Q6/PPP2PPP/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Nh6+\n1... Kh8 2. Qg8#",
+    "solutions": [
+      {
+        "first": "f7h6",
+        "variations": [
+          {
+            "black": "g8h8",
+            "mates": [
+              "b3g8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 5
+  },
+  {
+    "id": 96,
+    "fen": "r1b2b1r/pp1nkp2/2p1pNpp/4PqB1/8/8/PP3PPP/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Nd5+\n1... Ke8 2. Nc7#",
+    "solutions": [
+      {
+        "first": "f6d5",
+        "variations": [
+          {
+            "black": "e7e8",
+            "mates": [
+              "d5c7"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 6
+  },
+  {
+    "id": 97,
+    "fen": "r1b2k2/p2p2pp/1pn1p3/2p4q/5B2/2NP4/PPP3PP/R4RK1 w - - 0 1",
+    "solution": "Solution 1: 1. Bd6+\n1... Kg8 2. Rf8#\n1... Ke8 2. Rf8#",
+    "solutions": [
+      {
+        "first": "f4d6",
+        "variations": [
+          {
+            "black": "f8g8",
+            "mates": [
+              "f1f8"
+            ]
+          },
+          {
+            "black": "f8e8",
+            "mates": [
+              "f1f8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 7
+  },
+  {
+    "id": 98,
+    "fen": "r1b4r/ppp2kpp/8/3RnPB1/2B1q3/2N5/PPP3PP/R5K1 w - - 0 1",
+    "solution": "Solution 1: 1. Rd7+\n1... Kf8 2. Rd8#\n1... Ke8 2. Rd8#",
+    "solutions": [
+      {
+        "first": "d5d7",
+        "variations": [
+          {
+            "black": "f7f8",
+            "mates": [
+              "d7d8"
+            ]
+          },
+          {
+            "black": "f7e8",
+            "mates": [
+              "d7d8"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 8
+  },
+  {
+    "id": 99,
+    "fen": "r1k5/1pp3pp/p3R3/5r2/8/1P1Bn3/P1P2qPP/3R3K w - - 0 1",
+    "solution": "Solution 1: 1. Re8+\n1... Kd7 2. Bb5#",
+    "solutions": [
+      {
+        "first": "e6e8",
+        "variations": [
+          {
+            "black": "c8d7",
+            "mates": [
+              "d3b5"
+            ]
+          }
+        ]
+      }
+    ],
+    "source": "double check3.pbm",
+    "number": 9
+  }
+]

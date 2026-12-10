@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chess Kids - Licenses</title>
+
+    <link rel="icon"
+          href="../icons/chess-icon-512.png">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+            background: #edf7e9;
+            color: #26382b;
+        }
+
+        main {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: #24643b;
+            font-size: 26px;
+            margin: 12px 0;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px #00000012;
+        }
+
+        .language {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        button {
+            padding: 8px 16px;
+            margin: 3px;
+            border: 1px solid #287344;
+            border-radius: 8px;
+            background: white;
+            color: #287344;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button.active {
+            background: #287344;
+            color: white;
+        }
+
+        a {
+            display: block;
+            color: #287344;
+            padding: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .back {
+            display: block;
+            background: #287344;
+            color: white;
+            text-align: center;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<main>
+
+    <div class="language">
+
+        <button id="enBtn"
+                class="active"
+                onclick="setLanguage('en')">
+            English
+        </button>
+
+        <button id="heBtn"
+                onclick="setLanguage('he')">
+            עברית
+        </button>
+
+    </div>
+
+    <header>
+
+        <img class="logo"
+             src="../icons/chess-icon-512.png"
+             alt="Chess Kids">
+
+        <h1>Chess Kids</h1>
+
+        <h2 data-en>
+            Licenses &amp; Open Source
+        </h2>
+
+        <h2 data-he hidden>
+            רישיונות וקוד פתוח
+        </h2>
+
+    </header>
+
+    <!-- Stockfish -->
+
+    <section class="panel">
+
+        <h2>Stockfish 19.0.1</h2>
+
+        <p dir="ltr">
+            Lite Single-threaded · GPLv3
+        </p>
+
+        <a href="GPL-3.0.txt">
+            <span data-en>GPLv3 License</span>
+            <span data-he hidden>רישיון GPLv3</span>
+        </a>
+
+        <a href="source/stockfish.js-19.0.1.zip"
+           download>
+            <span data-en>Download source code</span>
+            <span data-he hidden>הורדת קוד המקור</span>
+        </a>
+
+        <a href="source/nn-61e7af4bb97d.nnue"
+           download>
+            <span data-en>Download NNUE network</span>
+            <span data-he hidden>הורדת רשת NNUE</span>
+        </a>
+
+        <a href="STOCKFISH-SOURCE.txt">
+            <span data-en>
+                Source and build information
+            </span>
+            <span data-he hidden>
+                מידע על קוד המקור והבנייה
+            </span>
+        </a>
+
+    </section>
+
+    <!-- chess.js -->
+
+    <section class="panel">
+
+        <h2>chess.js 0.10.3</h2>
+
+        <p dir="ltr">
+            BSD-2-Clause · Jeff Hlywa
+        </p>
+
+        <a href="chess-js-LICENSE.txt">
+            <span data-en>License</span>
+            <span data-he hidden>רישיון</span>
+        </a>
+
+    </section>
+
+    <!-- Chess piece graphics -->
+
+    <section class="panel">
+
+        <h2>cburnett</h2>
+
+        <p dir="ltr">
+            GPLv2+ · Colin M. L. Burnett
+        </p>
+
+        <a href="GPL-2.0.txt">
+            <span data-en>GPLv2 License</span>
+            <span data-he hidden>רישיון GPLv2</span>
+        </a>
+
+        <a href="https://github.com/lichess-org/lila/tree/master/public/piece/cburnett">
+            <span data-en>
+                Chess piece graphics source
+            </span>
+            <span data-he hidden>
+                מקור כלי השחמט
+            </span>
+        </a>
+
+    </section>
+
+    <!-- Third-party notices -->
+
+    <section class="panel">
+
+        <a href="THIRD-PARTY-NOTICES.txt">
+            <span data-en>Third-party notices</span>
+            <span data-he hidden>
+                מידע על רכיבי צד שלישי
+            </span>
+        </a>
+
+    </section>
+
+    <!-- Return to application -->
+
+    <a class="back" href="../index.html">
+
+        <span data-en>Back to Chess Kids</span>
+
+        <span data-he hidden>
+            חזרה לאפליקציה
+        </span>
+
+    </a>
+
+</main>
+
+<script>
+
+    function setLanguage(lang) {
+
+        document.documentElement.lang = lang;
+
+        document.documentElement.dir =
+            lang === "he" ? "rtl" : "ltr";
+
+        document.querySelectorAll("[data-en]")
+            .forEach(el => {
+                el.hidden = lang !== "en";
+            });
+
+        document.querySelectorAll("[data-he]")
+            .forEach(el => {
+                el.hidden = lang !== "he";
+            });
+
+        document.getElementById("enBtn")
+            .classList.toggle("active", lang === "en");
+
+        document.getElementById("heBtn")
+            .classList.toggle("active", lang === "he");
+
+        document.getElementById("enBtn")
+            .setAttribute("aria-pressed", lang === "en");
+
+        document.getElementById("heBtn")
+            .setAttribute("aria-pressed", lang === "he");
+
+        try {
+            localStorage.setItem(
+                "chessKidsLicensesLang", lang
+            );
+        } catch (error) {}
+
+    }
+
+    // English is the default language.
+
+    let savedLanguage = "en";
+
+    try {
+
+        savedLanguage =
+            localStorage.getItem("chessKidsLicensesLang")
+            || "en";
+
+    } catch (error) {}
+
+    setLanguage(savedLanguage === "he" ? "he" : "en");
+
+</script>
+
+</body>
+</html>
