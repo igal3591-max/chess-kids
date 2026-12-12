@@ -1,6 +1,6 @@
 // Chess Kids - Service Worker
 
-const CACHE_NAME = "chess-kids-v13";
+const CACHE_NAME = "chess-kids-v14";
 
 
 const FILES_TO_CACHE = [

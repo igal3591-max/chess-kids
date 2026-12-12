@@ -224,7 +224,11 @@ document.getElementById("completion-next-stage").textContent = t.completionNextS
             : "The exam has 20 puzzles.<br>You have two attempts for each puzzle.<br>After two incorrect attempts, you move to the next puzzle.<br>To pass, you must solve at least 19 out of 20 puzzles.";
 
     document.getElementById("exam-start-button").textContent =
-        isHebrew ? "התחלת המבחן" : "Start Exam";   
+        isHebrew ? "התחלת המבחן" : "Start Exam";
+        
+document.getElementById("exam-intro-back-button").textContent =
+    isHebrew ? "חזרה לבחירת קבוצות" : "Back to Group Selection";
+   
 updateProgress();
 // Update exam results when switching language
 if (!document.getElementById("exam-result-screen").hidden) {
@@ -579,15 +583,20 @@ document.getElementById("hint-button").hidden = true;
         return;
     }
        
-        if (currentPuzzleIndex >= puzzles.length) {
+       if (currentPuzzleIndex >= puzzles.length) {
+    if (areAllGroupsCompleted()) {
         showMessage("finished");
-
-        if (areAllGroupsCompleted()) {
-            showCompletionScreen();
-        }
-
+        showCompletionScreen();
         return;
     }
+
+    if (puzzles.length === 0) {
+        showMessage("loadError");
+        return;
+    }
+
+    currentPuzzleIndex = puzzles.length - 1;
+}
     const puzzle = puzzles[currentPuzzleIndex];
 
     if (!puzzle || !puzzle.fen) {
@@ -1257,11 +1266,22 @@ updatePuzzleNavigation();
 examActive = false;
 examAttempts = 0;
 
+document.getElementById("exam-intro-screen").hidden = true;
+document.getElementById("exam-result-screen").hidden = true;
+document.getElementById("completion-screen").hidden = true;
+boardElement.hidden = false;
+
     selectedGroup = group;
     localStorage.setItem(SELECTED_GROUP_KEY, selectedGroup);
     puzzles = selectedPuzzles;
 
     currentPuzzleIndex = restoreProgress();
+
+// Reopen a completed group at its last puzzle
+if (currentPuzzleIndex >= puzzles.length) {
+    currentPuzzleIndex = puzzles.length - 1;
+}
+
     groupDialog.hidden = true;
 
     loadPuzzle();
@@ -1379,6 +1399,12 @@ welcomeStartButton.addEventListener("click", () => {
 // Exam — start button
 const examIntroScreen = document.getElementById("exam-intro-screen");
 const examStartButton = document.getElementById("exam-start-button");
+
+// Return from exam introduction to group selection
+document.getElementById("exam-intro-back-button")
+    .addEventListener("click", () => {
+        openGroupDialog();
+    });
 
 examStartButton.addEventListener("click", () => {
     localStorage.setItem("chessWelcomeSeen", "true");
@@ -1898,9 +1924,17 @@ function updatePuzzleNavigation() {
 function navigatePuzzle(direction) {
     if (examActive || selectedGroup === "exam") return;
 
-    if (boardElement.hidden || wrongMoveAnimating || puzzleCompleted) return;
+   if (boardElement.hidden || wrongMoveAnimating) return;
 
-    const newIndex = currentPuzzleIndex + direction;
+const groupFinished = currentPuzzleIndex >= puzzles.length;
+
+if (puzzleCompleted && !groupFinished) return;
+
+const baseIndex = groupFinished
+    ? puzzles.length - 1
+    : currentPuzzleIndex;
+
+const newIndex = baseIndex + direction;
 
     if (newIndex < 0 || newIndex >= puzzles.length) return;
 
