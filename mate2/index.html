@@ -437,8 +437,19 @@ gap: 15px;
     object-fit: contain;
     pointer-events: none;
 }
-#back-to-groups {
-    margin-top: 8px;
+.puzzle-top-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 8px;
+}
+
+.puzzle-top-actions .group-button {
+    width: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 14px;
 }
 /* Compact mobile puzzle controls */
 @media screen and (max-width: 600px) {
@@ -473,10 +484,6 @@ gap: 15px;
         display: none;
     }
 
-    #puzzle-area #back-to-groups {
-        margin: 4px 0;
-        padding: 10px 12px;
-    }
 }
 @media print {
     @page {
@@ -721,11 +728,17 @@ gap: 15px;
 /* End of Stage 3 information screen */
 </style>
 <link rel="icon" type="image/png" href="../icons/chess-icon-512.png">
+<link rel="stylesheet" href="../shared/main-menu.css">
+<script src="../shared/main-menu.js" defer></script>
 </head>
 
 <body>
 
-    <header>
+        <header>
+        <button type="button" class="chess-main-menu-trigger"
+                data-main-menu-open aria-haspopup="dialog" aria-label="תפריט ראשי">
+            <img src="../icons/chess-icon-512.png" alt="" width="44" height="44">
+        </button>
         <h1>מט בשני מסעים</h1>
         <button id="language-button" type="button">
     English
@@ -757,25 +770,7 @@ gap: 15px;
         מבחן סיום – מט ב-2 (20 תרגילים)
     </span>
 </button>
-<!-- Return to Stage 1 -->
-<button type="button"
-        id="back-to-stage1-button"
-        onclick="window.location.href='../index.html'"
-        style="display: block;
-               width: auto;
-               max-width: 100%;
-               min-height: 36px;
-               margin: 18px auto 0;
-               padding: 8px 14px;
-               font-size: 14px;
-               font-weight: 400;
-               color: #555555;
-               background: #e1e5e9;
-               border: 1px solid #c3c9ce;
-               border-radius: 8px;
-               cursor: pointer;">
-    חזרה לשלב הראשון
-</button>
+
 </div>
 <section id="exam-intro-screen" hidden>
   <h2>
@@ -817,7 +812,7 @@ gap: 15px;
         תעודת סיום
     </button>
 
-    <button class="group-button" id="exam-next-stage-button" hidden>
+   <button class="group-button" id="exam-next-stage-button" data-stage3-entry hidden>
     המשך הלימוד
 </button>
 
@@ -831,46 +826,7 @@ gap: 15px;
 
 </section>
 <!-- Stage 3 temporary screen -->
-<section id="stage3-coming-soon-screen" hidden>
 
-    <div style="text-align: center; padding: 20px;">
-
-        <img src="../icons/chess-icon-512.png"
-             alt="Chess logo"
-             width="100"
-             height="100"
-             style="border-radius: 18px;">
-
-        <h2 id="stage3-coming-soon-congratulations"
-            style="color: #287344;">
-            כל הכבוד!
-        </h2>
-
-        <p id="stage3-coming-soon-completed">
-            סיימת בהצלחה את השלב השני.
-        </p>
-
-        <h2 id="stage3-coming-soon-title">
-            שלב 3 – הקרבות
-        </h2>
-
-        <h2 id="stage3-coming-soon-status"
-            style="color: #287344;">
-            בקרוב!
-        </h2>
-
-        <p id="stage3-coming-soon-description">
-            השלב הבא נמצא בהכנה.
-        </p>
-
-        <button class="group-button"
-                id="stage3-coming-soon-back-button">
-            חזרה
-        </button>
-
-    </div>
-
-</section>
 <!-- Stage 3 permanent information screen -->
 <section id="stage3-info-screen" hidden>
 
@@ -1006,6 +962,16 @@ gap: 15px;
         <div id="group-info"></div>
         <div id="puzzle-area" hidden>
     <h2 id="puzzle-title"></h2>
+        <div class="puzzle-top-actions">
+        <button class="group-button" id="restart-group-button"
+                type="button" onclick="restartCurrentGroup()" hidden>
+            התחל מחדש
+        </button>
+        <button class="group-button" id="back-to-groups"
+                type="button" onclick="backToGroups()" hidden>
+            לבחירת קבוצות
+        </button>
+    </div>
     <div id="chessboard"></div>
     <div class="puzzle-navigation">
         <button id="prev-puzzle" type="button" onclick="navigatePuzzle(-1)">תרגיל קודם</button>
@@ -1022,14 +988,7 @@ gap: 15px;
     </button>
 </div>
 
-<button
-    class="group-button"
-    id="back-to-groups"
-    type="button"
-    onclick="backToGroups()"
-    hidden>
-    חזרה לבחירת קבוצות
-</button>
+
 </div>
     </main>
 
@@ -1039,6 +998,8 @@ gap: 15px;
 let audioContext = null;
 
 function playTone(frequency, duration, delay = 0) {
+        const volume = window.getChessSoundVolume?.() ?? 1;
+    if (volume === 0) return;
     try {
         const AudioContextClass =
             window.AudioContext || window.webkitAudioContext;
@@ -1063,7 +1024,7 @@ function playTone(frequency, duration, delay = 0) {
 
         gain.gain.setValueAtTime(0.0001, startTime);
         gain.gain.exponentialRampToValueAtTime(
-            0.12,
+           0.12 * volume,
             startTime + 0.02
         );
         gain.gain.exponentialRampToValueAtTime(
@@ -1537,8 +1498,20 @@ function updateNavigationButtons() {
     document.getElementById("prev-puzzle").disabled = currentPuzzleIndex <= currentGroupStartIndex;
     document.getElementById("next-puzzle").disabled = currentPuzzleIndex >= currentGroupEndIndex;
 }
+function restartCurrentGroup() {
+    if (examMode || !currentPuzzle) return;
+
+    const question = currentLanguage === "he"
+        ? "להתחיל את הקבוצה מהתרגיל הראשון? ההתקדמות בקבוצה זו תתאפס."
+        : "Start this group from the first puzzle? This group's progress will reset.";
+
+    if (window.confirm(question)) {
+        loadPuzzleAt(currentGroupStartIndex);
+    }
+}
 function loadPuzzleAt(index) {
     if (index < currentGroupStartIndex || index > currentGroupEndIndex) return;
+        document.getElementById("restart-group-button").hidden = examMode;
     clearTransientUI();
     currentPuzzleIndex = index;
     currentPuzzle = mate2Puzzles[index];
@@ -1555,16 +1528,20 @@ function loadPuzzleAt(index) {
         String(index)
     );
 }
+        const puzzleNumber = index - currentGroupStartIndex + 1;
+    const groupTotal = currentGroupEndIndex - currentGroupStartIndex + 1;
+
     document.getElementById("group-info").textContent =
-    currentLanguage === "he"
-        ? `קבוצה ${group} — תרגיל ${index + 1} מתוך ${currentGroupEndIndex + 1}`
-        : `Group ${group} — Puzzle ${index + 1} of ${currentGroupEndIndex + 1}`;
+        currentLanguage === "he"
+            ? `קבוצה ${group} — תרגיל ${puzzleNumber} מתוך ${groupTotal}`
+            : `Group ${group} — Puzzle ${puzzleNumber} of ${groupTotal}`;
     drawChessboard();
     showPosition(currentPuzzle.fen);
     updateNavigationButtons();
 }
 function loadExamPuzzle() {
     if (examPuzzleIndex >= EXAM_TOTAL) return;
+    document.getElementById("restart-group-button").hidden = true;
 
     clearTransientUI();
 
@@ -2616,29 +2593,7 @@ document.getElementById("exam-cancel-button")
 
     document.getElementById("exam-certificate-button")
     .addEventListener("click", showExamCertificate);
-// Stage 3 temporary screen navigation
 
-document.getElementById("exam-next-stage-button")
-    .addEventListener("click", () => {
-
-        if (examActive || examScore < EXAM_PASS_SCORE) {
-            return;
-        }
-
-        document.getElementById("exam-result-screen").hidden = true;
-
-        document.getElementById("stage3-coming-soon-screen").hidden = false;
-
-    });
-
-document.getElementById("stage3-coming-soon-back-button")
-    .addEventListener("click", () => {
-
-        document.getElementById("stage3-coming-soon-screen").hidden = true;
-
-        document.getElementById("exam-result-screen").hidden = false;
-
-    });
 
     document.getElementById("certificate-back-button")
     .addEventListener("click", () => {
@@ -2675,10 +2630,13 @@ for (const [he, en] of messageTranslations) {
         ? 1
         : currentPuzzleIndex < 72 ? 2 : 3;
 
+       const puzzleNumber = currentPuzzleIndex - currentGroupStartIndex + 1;
+    const groupTotal = currentGroupEndIndex - currentGroupStartIndex + 1;
+
     document.getElementById("group-info").textContent =
         isHebrew
-            ? `קבוצה ${group} — תרגיל ${currentPuzzleIndex + 1} מתוך ${currentGroupEndIndex + 1}`
-            : `Group ${group} — Puzzle ${currentPuzzleIndex + 1} of ${currentGroupEndIndex + 1}`;
+            ? `קבוצה ${group} — תרגיל ${puzzleNumber} מתוך ${groupTotal}`
+            : `Group ${group} — Puzzle ${puzzleNumber} of ${groupTotal}`;
 }
     if (examMode && examActive) {
     document.getElementById("group-info").textContent =
@@ -2721,10 +2679,7 @@ for (const [he, en] of messageTranslations) {
         ? "מבחן סיום – מט ב-2 (20 תרגילים)"
         : "Final Exam – Mate in Two (20 Puzzles)";
         
-        document.getElementById("back-to-stage1-button").textContent =
-    isHebrew
-        ? "חזרה לשלב הראשון"
-        : "Back to Stage 1";
+       
 
         document.getElementById("exam-start-button").textContent =
     isHebrew
@@ -2788,10 +2743,11 @@ groupButtons[2].textContent = isHebrew
 document.getElementById("next-puzzle").textContent =
     isHebrew ? "תרגיל הבא" : "Next Puzzle";
 
+document.getElementById("restart-group-button").textContent =
+    isHebrew ? "התחל מחדש" : "Start Over";
+
 document.getElementById("back-to-groups").textContent =
-    isHebrew
-        ? "חזרה לבחירת קבוצות"
-        : "Back to Puzzle Groups";
+    isHebrew ? "לבחירת קבוצות" : "Choose Groups";
 
 document.getElementById("hint-button").textContent =
     isHebrew ? "רמז" : "Hint";
@@ -2804,37 +2760,7 @@ document.getElementById("exam-next-stage-button").textContent =
     isHebrew
         ? "המשך הלימוד"
         : "Continue Learning";
-// Stage 3 temporary screen translations
 
-document.getElementById("stage3-coming-soon-congratulations").textContent =
-    isHebrew
-        ? "כל הכבוד!"
-        : "Congratulations!";
-
-document.getElementById("stage3-coming-soon-completed").textContent =
-    isHebrew
-        ? "סיימת בהצלחה את השלב השני."
-        : "You have successfully completed Stage 2.";
-
-document.getElementById("stage3-coming-soon-title").textContent =
-    isHebrew
-        ? "שלב 3 – הקרבות"
-        : "Stage 3 – Sacrifices";
-
-document.getElementById("stage3-coming-soon-status").textContent =
-    isHebrew
-        ? "בקרוב!"
-        : "Coming soon!";
-
-document.getElementById("stage3-coming-soon-description").textContent =
-    isHebrew
-        ? "השלב הבא נמצא בהכנה."
-        : "The next stage is under development.";
-
-document.getElementById("stage3-coming-soon-back-button").textContent =
-    isHebrew
-        ? "חזרה"
-        : "Back";
 
 document.getElementById("exam-retry-button").textContent =
     isHebrew
@@ -2910,6 +2836,12 @@ document.getElementById("language-button")
 updateLanguage();
 // Restore the last Mate 2 mode
 async function restoreMate2Mode() {
+        const entryUrl = new URL(window.location.href);
+    if (entryUrl.searchParams.get("view") === "groups") {
+        entryUrl.searchParams.delete("view");
+        history.replaceState(history.state, "", entryUrl);
+        return;
+    }
     await Promise.all([
         mate2TrainingReady,
         mate2ExamReady

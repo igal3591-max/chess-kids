@@ -542,27 +542,16 @@ h2 {
     display: none !important;
 }
 
-.group-dialog {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-    padding: 15px;
+body:has(> #group-dialog:not([hidden])) > main {
+    display: none;
 }
 
-.group-dialog-content {
-    background: white;
-    border-radius: 18px;
-    padding: 20px;
-    width: 100%;
-    max-width: 360px;
-    max-height: 85dvh;
-    overflow-y: auto;
-    text-align: center;
+.group-dialog {
     box-sizing: border-box;
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 0 16px;
+    text-align: center;
 }
 
 #group-dialog-title {
@@ -572,9 +561,8 @@ h2 {
 
 #group-list {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 10px;
-    margin-bottom: 15px;
 }
 
 /* Navigation between stages */
@@ -1083,7 +1071,7 @@ main h2 {
     margin: 4px 0;
 }
 /* Hide application interface during welcome screen */
-body:has(#welcome-screen:not([hidden])) > :not(#welcome-screen) {
+body:has(#welcome-screen:not([hidden])) > :not(#welcome-screen, #chess-main-menu) {
     display: none !important;
 }
 /* Final compact mobile layout */

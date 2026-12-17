@@ -187,11 +187,7 @@ document.getElementById("welcome-title").textContent =
 
 document.getElementById("welcome-subtitle").textContent =
     isHebrew ? "תרגילי מט" : "Checkmate Puzzles";
-
-document.getElementById("welcome-start-button").textContent =
-    isHebrew ? "התחל" : "Start";
-    document.getElementById("welcome-licenses-link").textContent =
-    isHebrew ? "רישיונות וקוד פתוח" : "Licenses & Open Source";
+    
     document.getElementById("welcome-language-button").textContent =
     isHebrew ? "English" : "עברית";
     document.documentElement.lang = currentLanguage;
@@ -692,6 +688,19 @@ allPuzzles = data.puzzles.filter(
                 puzzle.app_status === "READY" &&
                 puzzle.fen
         );
+        const entryUrl = new URL(window.location.href);
+        if (openWelcome) {
+    entryUrl.searchParams.delete("view");
+    history.replaceState(history.state, "", entryUrl);
+    return;
+}
+if (entryUrl.searchParams.get("view") === "groups") {
+    entryUrl.searchParams.delete("view");
+    history.replaceState(history.state, "", entryUrl);
+       welcomeScreen.hidden = true;
+    openGroupDialog();
+    return;
+}
 const validGroups = getPuzzleGroups();
 
 if (!validGroups.includes(selectedGroup)) {
@@ -764,6 +773,9 @@ languageButton.addEventListener("click", () => {
     localStorage.setItem("chessLanguage", currentLanguage);
 
     updateLanguage();
+        if (!groupDialog.hidden) {
+        openGroupDialog();
+    }
 });
 // Welcome screen language button
 document.getElementById("welcome-language-button")
@@ -1166,6 +1178,8 @@ function updateProgressBar() {
 let audioContext = null;
 
 function playTone(frequency, duration, delay = 0) {
+        const volume = window.getChessSoundVolume?.() ?? 1;
+    if (volume === 0) return;
     try {
         const AudioContextClass =
             window.AudioContext || window.webkitAudioContext;
@@ -1190,7 +1204,7 @@ function playTone(frequency, duration, delay = 0) {
 
         gain.gain.setValueAtTime(0.0001, startTime);
         gain.gain.exponentialRampToValueAtTime(
-            0.12,
+           0.12 * volume,
             startTime + 0.02
         );
         gain.gain.exponentialRampToValueAtTime(
@@ -1244,7 +1258,7 @@ if ("serviceWorker" in navigator) {
 const groupButton = document.getElementById("group-button");
 const groupDialog = document.getElementById("group-dialog");
 const groupList = document.getElementById("group-list");
-const groupCancel = document.getElementById("group-cancel");
+
 // Select a puzzle group
 function selectPuzzleGroup(group) {
         if (group === "exam") {
@@ -1319,10 +1333,13 @@ function openGroupDialog() {
 
        const groupName = groupNames[currentLanguage][group];
 
-button.textContent =
-    currentLanguage === "he"
-        ? `קבוצה ${group} — ${groupName} (${count})`
-        : `Group ${group} — ${groupName} (${count})`;
+        if (group === "exam") {
+            button.textContent = `${groupName} (${count})`;
+        } else {
+            button.textContent = currentLanguage === "he"
+                ? `קבוצה ${group} — ${groupName} (${count})`
+                : `Group ${group} — ${groupName} (${count})`;
+        }
 button.addEventListener("click", () => {
     selectPuzzleGroup(group);
 });
@@ -1334,20 +1351,7 @@ button.addEventListener("click", () => {
             ? "בחירת קבוצת תרגילים"
             : "Choose Puzzle Group";
 
-    groupCancel.textContent =
-    currentLanguage === "he" ? "חזרה" : "Back";
-
-// Permanent navigation to Stage 2
-const nextStageButton =
-    document.getElementById("group-next-stage-button");
-
-nextStageButton.textContent =
-    currentLanguage === "he"
-        ? "מעבר לשלב השני"
-        : "Go to Stage 2";
-
-nextStageButton.hidden =
-    localStorage.getItem("chessKidsStage2Unlocked") !== "true";
+  
 
     groupDialog.hidden = false;
 }
@@ -1374,28 +1378,19 @@ document.getElementById("completion-groups-button")
         document.getElementById("chessboard").hidden = false;
         openGroupDialog();
     });
-groupCancel.addEventListener("click", () => {
-    groupDialog.hidden = true;
 
-    if (!selectedGroup) {
-        welcomeScreen.hidden = false;
-    }
-});
 
 
 // Welcome screen
 const welcomeScreen = document.getElementById("welcome-screen");
-const welcomeStartButton = document.getElementById("welcome-start-button");
-welcomeScreen.hidden =
+
+const openWelcome = new URLSearchParams(window.location.search).get("view") === "welcome";
+
+welcomeScreen.hidden = !openWelcome && (
     localStorage.getItem(SELECTED_GROUP_KEY) !== null ||
-    localStorage.getItem("chessWelcomeSeen") === "true";
+    localStorage.getItem("chessWelcomeSeen") === "true"
+);
 
-welcomeStartButton.addEventListener("click", () => {
-    welcomeScreen.hidden = true;
-    localStorage.setItem("chessWelcomeSeen", "true");
-
-    openGroupDialog();
-});
 // Exam — start button
 const examIntroScreen = document.getElementById("exam-intro-screen");
 const examStartButton = document.getElementById("exam-start-button");

@@ -13,18 +13,15 @@
 
     <title>Chess Kids</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="./shared/main-menu.css">
+<script src="./shared/main-menu.js" defer></script>
 </head>
 
 
 <body>
 <section id="welcome-screen" hidden>
 
-    <img
-        src="icons/chess-icon-512.png"
-        alt="Chess Kids"
-        width="180"
-        height="180"
-    >
+    <img src="icons/chess-icon-512.png" alt="" width="180" height="180">
 
     <h1 id="welcome-title">לומדים שחמט</h1>
 
@@ -32,28 +29,25 @@
 <button id="welcome-language-button" type="button">
     English
 </button>
-    <button id="welcome-start-button" type="button">
-        התחל
-    </button>
+        <div id="welcome-menu"></div>
     
-    <a id="welcome-licenses-link"
-       href="licenses/index.html"
-       style="display: block;
-              margin-top: 18px;
-              font-size: 14px;
-              color: #287344;
-              text-align: center;">
-        רישיונות וקוד פתוח
-    </a>
 </section>
     <header>
+        <button type="button" class="chess-main-menu-trigger"
+        data-main-menu-open aria-haspopup="dialog" aria-label="תפריט ראשי">
+    <img src="icons/chess-icon-512.png" alt="" width="44" height="44">
+</button>
         <h1 id="app-title">בעיות שחמט למתחילים</h1>
 
         <button id="language-button" type="button">
             English
         </button>
     </header>
-
+    <section id="group-dialog" class="group-dialog"
+             aria-labelledby="group-dialog-title" hidden>
+        <h2 id="group-dialog-title">בחירת קבוצת תרגילים</h2>
+        <div id="group-list"></div>
+    </section>
     <main>
 
         <h2 id="instruction">
@@ -64,59 +58,13 @@
             תרגיל 1 מתוך 90
        </div>
 
-<div class="progress-container"
-     role="progressbar"
-     aria-label="התקדמות בתרגילים"
-     aria-valuemin="0"
-     aria-valuemax="90"
-     aria-valuenow="0">
 
-    <div id="progress-bar"></div>
-
-</div>
 <button id="restart-button" type="button">
     התחל מחדש
 </button><button id="group-button" type="button">
     בחירת קבוצת תרגילים
 </button>
-<!-- Puzzle group selection dialog -->
-<div id="group-dialog" class="group-dialog" hidden>
 
-    <div class="group-dialog-content">
-
-        <h2 id="group-dialog-title">
-            בחירת קבוצת תרגילים
-        </h2>
-
-        <div id="group-list"></div>
-
-       <!-- Navigation between stages -->
-<div class="group-navigation-row">
-
-    <button id="group-cancel" type="button">
-        חזרה
-    </button>
-
-    <button id="group-next-stage-button"
-            type="button"
-            onclick="window.location.href='./mate2/'"
-            hidden>
-        מעבר לשלב השני
-    </button>
-
-</div>
-<!-- Permanent access to licenses -->
-<div class="group-licenses-row">
-    <a id="group-licenses-link"
-       class="group-licenses-link"
-       href="./licenses/">
-        רישיונות
-    </a>
-</div>
-
-    </div>
-
-</div>
         <div id="chessboard"></div>
 <div id="puzzle-navigation" hidden>
     <button id="prev-puzzle" type="button">הקודם</button>

@@ -1,6 +1,6 @@
 // Chess Kids - Service Worker
 
-const CACHE_NAME = "chess-kids-v14";
+const CACHE_NAME = "chess-kids-v15";
 
 
 const FILES_TO_CACHE = [
@@ -8,6 +8,8 @@ const FILES_TO_CACHE = [
     "./index.html",
     "./style.css",
     "./app.js",
+        "./shared/main-menu.js",
+    "./shared/main-menu.css",
     "./chess.min.js",
     "./chess_app_database.json",
     "./mate1_exam_20_preliminary.json",
@@ -121,6 +123,21 @@ self.addEventListener("fetch", event => {
         url.searchParams.delete(param);
     });
 
+        if (event.request.mode === "navigate") {
+        const view = url.searchParams.get("view");
+        const stage1Path = new URL("index.html", self.registration.scope).pathname;
+        const stage2Path = new URL("mate2/index.html", self.registration.scope).pathname;
+        const licensesPath = new URL("licenses/index.html", self.registration.scope).pathname;
+
+        if ((url.pathname === stage1Path && (view === "welcome" || view === "groups")) ||
+            (url.pathname === stage2Path && view === "groups")) {
+            url.searchParams.delete("view");
+        }
+
+        if (url.pathname === licensesPath && url.searchParams.get("from") === "mate2") {
+            url.searchParams.delete("from");
+        }
+    }
     const fallback = await cache.match(url.href);
 
     return fallback || Response.error();
