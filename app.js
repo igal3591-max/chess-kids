@@ -171,6 +171,8 @@ completionNextStage: "Next stage: Mate in Two Moves!"
 };
 
 function updateLanguage() {
+    document.getElementById("chess-guide-link").textContent =
+        currentLanguage === "he" ? "מדריך שחמט קצר" : "Chess Quick Guide";
     const t = translations[currentLanguage];
 const isHebrew = currentLanguage === "he";
 document.getElementById("hint-button").textContent =

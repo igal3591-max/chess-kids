@@ -538,6 +538,16 @@ h2 {
     }
 }/* Puzzle group selection dialog */
 
+#chess-guide-link {
+    display: inline-block;
+    margin: 12px 0 4px;
+    padding: 8px 14px;
+    border: 2px solid #58cc02;
+    border-radius: 12px;
+    color: #256000;
+    font-weight: bold;
+}
+
 .group-dialog[hidden] {
     display: none !important;
 }

@@ -1,0 +1,99 @@
+.chess-guide {
+    --guide-square: calc((480px - 12px) / 8);
+}
+
+.chess-guide header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    justify-content: space-between;
+}
+
+.chess-guide #guide-back {
+    color: inherit;
+    font-weight: bold;
+}
+
+.chess-guide main {
+    width: min(94vw, 520px);
+    box-sizing: border-box;
+    margin: 14px auto 30px;
+}
+
+.chess-guide #guide-title {
+    font-size: clamp(23px, 6vw, 32px);
+    margin: 0 0 16px;
+}
+
+.guide-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 10px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.chess-guide .guide-card h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.guide-card p {
+    font-size: 17px;
+    line-height: 1.4;
+    margin: 6px 0 12px;
+}
+
+.guide-fragment {
+    display: grid;
+    inline-size: max-content;
+    grid-auto-rows: var(--guide-square);
+    border: 6px solid #795548;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-inline: auto;
+}
+
+.guide-fragment .square {
+    position: relative;
+    touch-action: auto;
+    cursor: default;
+}
+
+.guide-fragment .guide-green {
+    background-image: linear-gradient(#28a74599, #28a74599);
+}
+
+.guide-fragment .guide-red {
+    background-image: linear-gradient(#e5393599, #e5393599);
+}
+
+.guide-arrow {
+    position: absolute;
+    color: #111;
+    font: bold calc(var(--guide-square) * .7)/1 sans-serif;
+}
+
+.guide-fragments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.guide-fragments figure {
+    margin: 0;
+}
+
+.guide-fragments figcaption {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+    .chess-guide {
+        --guide-square: calc((min(90vw, 52dvh, 480px) - 12px) / 8);
+    }
+}
